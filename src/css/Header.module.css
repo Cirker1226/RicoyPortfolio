@@ -89,6 +89,27 @@
   transform: scaleX(1);
 }
 
+/* ícone e número de cada link: só no menu do celular */
+.icone,
+.numero {
+  display: none;
+}
+
+/* Três tracinhos (escondidos no computador) */
+.tracinhos {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  margin-right: -8px; /* o desenho encosta na lateral, mas a área de toque é maior */
+  font-size: 1.8rem;
+  color: #f2f2f5;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
 /* ===== RESPONSIVIDADE ===== */
 
 /* notebook pequeno: menu mais apertado para caber */
@@ -106,29 +127,104 @@
   }
 }
 
-/* tablet e celular: logo em cima, menu embaixo rolando para o lado */
+/* tablet e celular: o menu fica escondido e abre pelos três tracinhos */
 @media (max-width: 900px) {
-  .topo {
-    height: auto;
-    flex-wrap: wrap;
-    row-gap: .2rem;
-    padding-top: .7rem;
+  .tracinhos {
+    display: grid;
   }
 
+  /* ocupa a largura toda, logo abaixo do topo */
   .menu {
-    width: 100%;
-    margin-left: 0;
-    overflow-x: auto;      /* o menu rola para o lado com o dedo */
-    scrollbar-width: none; /* esconde a barra de rolagem */
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: -1; /* a sombra não cobre a logo */
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100vh - 68px); /* celular deitado: o menu rola */
+    overflow-y: auto;
+    background: #111117;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .65); /* escurece o resto da página */
+    clip-path: inset(0 0 -100vmax); /* mas não o que está acima do menu */
   }
 
-  .menu::-webkit-scrollbar {
-    display: none;         /* esconde a barra no Safari */
+  .menu.aberto {
+    display: flex;
+    animation: abrir .2s ease-out;
   }
 
   .menu a {
-    flex-shrink: 0;        /* os links não espremem, ficam em fila */
-    padding: .5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .85rem clamp(16px, 6vw, 96px); /* alinhado com as seções */
+    font-size: 1.15rem;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: .02em;
+    color: #d5d5de;
+    border-bottom: 1px solid #24242e;
+  }
+
+  .menu a:last-child {
+    border-bottom: 0;
+  }
+
+  .icone {
+    display: block;
+    width: 1.5rem;
+    font-size: 1.2rem;
+    font-style: normal;
+    line-height: 1;
+    text-align: center;
+    color: #9a9aab;
+  }
+
+  /* número da seção, igual ao da etiqueta do título */
+  .numero {
+    display: block;
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    font-weight: 400;
+    font-style: normal;
+    color: #9a9aab;
+  }
+
+  .menu a:active {
+    background: #20202c;
+  }
+
+  /* aqui não tem a linha embaixo do link */
+  .menu a::after {
+    display: none;
+  }
+
+  /* seção marcada: fundo mais claro, faixa e ícone vermelhos */
+  .menu a.ativo {
+    color: #fff;
+    background: #20202c;
+    box-shadow: inset 5px 0 #e10600;
+  }
+
+  .ativo .icone {
+    color: #e10600;
+  }
+}
+
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* quem pede menos animação no sistema vê o menu abrir direto */
+@media (prefers-reduced-motion: reduce) {
+  .menu.aberto {
+    animation: none;
   }
 }
 

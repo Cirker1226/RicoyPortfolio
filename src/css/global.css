@@ -16,6 +16,14 @@ html {
   scroll-padding-top: 70px;
 }
 
+/* ao clicar num link do menu, a página desliza até a seção em vez de pular
+   (quem pede menos animação no sistema continua indo direto) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background: #0b0b0f;
 }
