@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import styles from '../css/Trofeus.module.css'
 import { trofeus } from '../data/Trofeus.js'
 
-const LIMITE = 10
+// quantas linhas de troféus aparecem antes do "Ver mais"
+const LINHAS = 2
 
 // texto que aparece embaixo da placa de cada troféu
 const nomes = {
@@ -62,6 +63,21 @@ function Trofeu({ trofeu }) {
 export default function Trofeus() {
   const [filtro, setFiltro] = useState('todos')
   const [verTudo, setVerTudo] = useState(false)
+  const [colunas, setColunas] = useState(5)
+  const estante = useRef(null)
+
+  // conta quantos troféus cabem por linha, e conta de novo se a tela mudar de tamanho
+  useEffect(() => {
+    const observador = new ResizeObserver(() => {
+      const larguras = getComputedStyle(estante.current).gridTemplateColumns
+      setColunas(larguras.split(' ').length)
+    })
+    observador.observe(estante.current)
+    return () => observador.disconnect()
+  }, [])
+
+  // o limite acompanha a tela, então as linhas ficam sempre completas
+  const limite = colunas * LINHAS
 
   // Separa só os troféus do filtro escolhido
   let filtrados = trofeus.lista
@@ -72,7 +88,7 @@ export default function Trofeus() {
   // Se a estante estiver fechada, mostra só os primeiros
   let visiveis = filtrados
   if (verTudo === false) {
-    visiveis = filtrados.slice(0, LIMITE)
+    visiveis = filtrados.slice(0, limite)
   }
 
   // Texto do botão muda se a estante estiver aberta
@@ -84,7 +100,7 @@ export default function Trofeus() {
 
   // O botão só aparece se tiver mais troféus do que o limite
   let botaoVerMais = null
-  if (filtrados.length > LIMITE) {
+  if (filtrados.length > limite) {
     botaoVerMais = (
       <div className={styles.mais}>
         <button className={styles.verMais} onClick={() => setVerTudo(!verTudo)}>
@@ -126,7 +142,7 @@ export default function Trofeus() {
         <button className={classeFiltro('futuro')} onClick={() => escolher('futuro')}><i className={`${styles.medalha} ${styles.futuro}`} />A conquistar</button>
       </div>
 
-      <div className={styles.estante}>
+      <div className={styles.estante} ref={estante}>
         {cards}
       </div>
 

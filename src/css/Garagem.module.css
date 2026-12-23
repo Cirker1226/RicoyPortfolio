@@ -92,7 +92,7 @@
 /* Grid de projetos */
 .projetos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(max(300px, 30%), 100%), 1fr));
     gap: 1.5rem;
 }
 
@@ -266,6 +266,33 @@
 /* projeto sem nenhum link: a linha some */
 .links:empty {
     display: none;
+}
+
+/* Botão "Ver mais" (igual ao dos Troféus) */
+.mais {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.verMais {
+    padding: .85rem 1.7rem;
+    font: inherit;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #f2f2f5;
+    background: #20202c;
+    border: 0;
+    cursor: pointer;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    transition: transform .2s, filter .2s;
+}
+
+.verMais:hover {
+    transform: translateX(4px);
+    filter: brightness(1.15);
 }
 
 /* ===== RESPONSIVIDADE ===== */
