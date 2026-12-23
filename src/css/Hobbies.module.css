@@ -85,6 +85,8 @@
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 2px #2c2c3a;
+  pointer-events: none; /* o mouse ignora o número: ele é só decoração */
+  user-select: none;
   transition: .5s;
 }
 
@@ -167,6 +169,7 @@
 }
 
 .pontos button {
+  position: relative;
   width: 14px;
   height: 4px;
   border: 0;
@@ -174,6 +177,13 @@
   transform: skewX(-20deg);
   cursor: pointer;
   transition: width .3s, background .3s;
+}
+
+/* área de clique maior que a barrinha (invisível) */
+.pontos button::before {
+  content: '';
+  position: absolute;
+  inset: -12px -.15rem;
 }
 
 .pontos button:disabled {
