@@ -1,0 +1,151 @@
+/* Monitor de frequências do Rádio */
+.monitor {
+  max-width: 520px;
+  background: #14141c;
+  border: 1px solid #2c2c3a;
+}
+
+/* ===== Topo: número do piloto, canal e frequência ===== */
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1.25rem;
+  background: #0d0d12;
+  border-bottom: 1px solid #2c2c3a;
+}
+
+.piloto {
+  padding: .55rem 1rem;
+  font-size: 1.7rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.2;
+  color: #fff;
+  background: #e10600;
+}
+
+.canal {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.canal small {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  font-weight: 400;
+  color: #9a9aab;
+}
+
+.frequencia {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.frequencia small {
+  font-size: .7rem;
+  font-weight: 400;
+  color: #9a9aab;
+}
+
+/* ===== Onda de áudio ===== */
+.onda {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 92px;
+  padding: .9rem 1.25rem;
+}
+
+.onda i {
+  flex: 1;
+  background: #e10600;
+  transition: height .35s; /* a onda muda de forma ao trocar de canal */
+  animation: falar .9s ease-in-out infinite alternate;
+}
+
+@keyframes falar {
+  from {
+    transform: scaleY(.35);
+  }
+}
+
+/* ===== Mostrador ===== */
+.mostrador {
+  padding: 0 1.25rem .8rem;
+}
+
+/* 20 MHz de ponta a ponta: um risco a cada 1 MHz */
+.riscos {
+  position: relative;
+  height: 16px;
+  border-right: 2px solid #55555f;
+  background: repeating-linear-gradient(90deg, #55555f 0 2px, transparent 2px 5%);
+}
+
+/* ponteiro que corre até a frequência do canal */
+.riscos b {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1px;
+  background: #f2f2f5;
+  transition: left .35s;
+}
+
+.marcas {
+  display: flex;
+  justify-content: space-between;
+  margin-top: .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  color: #9a9aab;
+}
+
+/* cada número fica centralizado no seu risco */
+.marcas span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+/* tablet: o monitor ocupa a largura toda, igual à lista de canais */
+@media (max-width: 960px) {
+  .monitor {
+    max-width: none;
+  }
+}
+
+/* celular */
+@media (max-width: 480px) {
+  .topo {
+    gap: .8rem;
+    padding-right: 1rem;
+  }
+
+  .frequencia {
+    font-size: 1.2rem;
+  }
+
+  .onda {
+    gap: 2px;
+    height: 80px;
+  }
+}
+
+/* quem pede menos animação no sistema vê a onda parada */
+@media (prefers-reduced-motion: reduce) {
+  .onda i,
+  .riscos b {
+    animation: none;
+    transition: none;
+  }
+}

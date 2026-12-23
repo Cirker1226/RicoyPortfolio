@@ -1,7 +1,12 @@
+import { useState } from 'react'
 import styles from '../css/Radio.module.css'
+import Monitor from './Monitor.jsx'
 import { radio } from '../data/Radio.js'
 
 export default function Radio() {
+  // canal que aparece no monitor: muda ao passar o mouse, tocar ou usar o teclado
+  const [sintonizado, setSintonizado] = useState(0)
+
   // copia o texto do canal para a área de transferência
   function copiar(canal) {
     navigator.clipboard.writeText(canal.copiar)
@@ -31,14 +36,16 @@ export default function Radio() {
       </>
     )
 
+    const sintonizar = () => setSintonizado(i)
+
     // canal de copiar vira botão; canal de abrir vira link
     if (canal.acao === 'copiar') {
       canais.push(
-        <button key={canal.nome} className={styles.canal} onClick={() => copiar(canal)}>{conteudo}</button>
+        <button key={canal.nome} className={styles.canal} onClick={() => copiar(canal)} onMouseEnter={sintonizar} onFocus={sintonizar}>{conteudo}</button>
       )
     } else {
       canais.push(
-        <a key={canal.nome} className={styles.canal} href={canal.link} target="_blank" rel="noreferrer">{conteudo}</a>
+        <a key={canal.nome} className={styles.canal} href={canal.link} target="_blank" rel="noreferrer" onMouseEnter={sintonizar} onFocus={sintonizar}>{conteudo}</a>
       )
     }
   }
@@ -52,6 +59,7 @@ export default function Radio() {
           <h2 className={styles.titulo}><span>{radio.secao}</span> {radio.titulo}</h2>
           <p className={styles.chamada}>{radio.chamada} <b>{radio.destaque}</b></p>
           <p className={styles.subtitulo}>{radio.subtitulo}</p>
+          <Monitor canal={radio.canais[sintonizado]} numero={sintonizado + 1} />
         </div>
 
         {/* lado direito: a lista de canais */}
