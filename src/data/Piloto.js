@@ -16,7 +16,5 @@ export const piloto = {
   Hoje curso Engenharia de Software na PUC Minas e o Técnico em Análise e Desenvolvimento de Sistemas na Proz.
   Meu foco é seguir evoluindo para, em breve, atuar profissionalmente na área.`,
 
-  experiencias: 2,
-  projetosFeitos: 5,
   cafe: 120,
 }

@@ -1,6 +1,8 @@
 import styles from '../css/Piloto.module.css'
 import { piloto } from '../data/Piloto.js'
 import { Informacoes } from '../data/Informacoes.js'
+import { garagem } from '../data/Garagem.js'
+import { Trabalhos } from '../data/Trabalhos.js'
 
 export default function Piloto() {
   return (
@@ -29,9 +31,10 @@ export default function Piloto() {
 
           <p className={styles.bio}>{piloto.bio}</p>
 
+          {/* experiências = filtro "Equipes" (Trabalhos.js); projetos = lista da Garagem */}
           <div className={styles.stats}>
-            <div className={styles.stat}><strong>{piloto.experiencias}</strong><span>Experiências</span></div>
-            <div className={styles.stat}><strong>{piloto.projetosFeitos}</strong><span>Projetos Desenvolvidos</span></div>
+            <div className={styles.stat}><strong>{Trabalhos.length}</strong><span>Experiências</span></div>
+            <div className={styles.stat}><strong>{garagem.lista.length}</strong><span>Projetos Desenvolvidos</span></div>
             <div className={styles.stat}><strong>{piloto.cafe}</strong><span>Litros de café consumidos</span></div>
           </div>
         </div>

@@ -110,7 +110,7 @@
 /* Tabela de dados */
 .dados {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(max(180px, 30%), 100%), 1fr));
   gap: 1px;
   margin: 0 0 2rem;
   background: #2c2c3a;
