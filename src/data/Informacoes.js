@@ -1,7 +1,7 @@
 // calcula a idade: só faz aniversário depois que o dia e o mês chegam
 export function calcularIdade(dia, mes, ano, hoje = new Date()) {
   const idade = hoje.getFullYear() - ano
-  const mesAtual = hoje.getMonth() + 1 // no JavaScript, janeiro é o mês 0
+  const mesAtual = hoje.getMonth() + 1
 
   if (mesAtual < mes || (mesAtual === mes && hoje.getDate() < dia)) {
     return idade - 1
