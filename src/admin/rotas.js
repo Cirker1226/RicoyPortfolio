@@ -5,6 +5,7 @@ const TROFEUS = '/admin/trofeus' // a primeira tela depois do login
 // as abas do menu, na ordem do site
 export const TELAS = [
   { endereco: TROFEUS, nome: 'Troféus' },
+  { endereco: '/admin/temporada', nome: 'Temporada' },
 ]
 
 // Lembrete de que este navegador já entrou, só para escolher a tela sem esperar o servidor.
