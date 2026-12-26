@@ -1,0 +1,77 @@
+[
+  {
+    "tipo": "trabalho",
+    "nome": "WebTech Network",
+    "sigla": "WT",
+    "cor": "#a64dff",
+    "local": "Belo Horizonte, MG",
+    "modelo": "Híbrido",
+    "cargo": "Extensionista",
+    "periodo": "set/2026 – atual · Projeto de extensão",
+    "mostrarPeriodo": false,
+    "atual": true,
+    "feitos": [
+      "Suporte às rotinas administrativas da WebTech.",
+      "Condução do projeto de certificações e badges.",
+      "Desenvolvimento da intranet da organização.",
+      "Suporte à equipe durante eventos presenciais."
+    ]
+  },
+  {
+    "tipo": "trabalho",
+    "nome": "Bap Bressan Auto Peças",
+    "sigla": "BB",
+    "cor": "#ff8000",
+    "local": "Belo Horizonte, MG",
+    "modelo": "Presencial",
+    "cargo": "Jovem Aprendiz · Auxiliar de Vendas",
+    "periodo": "fev/2024 – jan/2025 · 1 ano",
+    "mostrarPeriodo": false,
+    "atual": false,
+    "feitos": [
+      "Preparação de cotações para clientes.",
+      "Montagem de orçamentos de autopeças.",
+      "Emissão de pedidos de venda conforme a demanda.",
+      "Suporte à equipe de vendas no atendimento aos clientes.",
+      "Organização de dados comerciais no Excel."
+    ]
+  },
+  {
+    "tipo": "academia",
+    "nome": "PUC Minas",
+    "sigla": "PUC",
+    "cor": "#3b82f6",
+    "local": "Belo Horizonte, MG",
+    "modelo": "Bacharelado",
+    "cargo": "Engenharia de Software",
+    "periodo": "mar/2026 – fev/2030",
+    "mostrarPeriodo": true,
+    "atual": true,
+    "feitos": [
+      "Requisições AJAX e integração com APIs REST.",
+      "Programação modular e orientação a objetos em Java.",
+      "Matemática discreta e lógica proposicional.",
+      "Desenvolvimento de interfaces Web com React, Next.js.",
+      "Fundamentos de arquitetura de computadores."
+    ]
+  },
+  {
+    "tipo": "academia",
+    "nome": "Proz Educação",
+    "sigla": "PZ",
+    "cor": "#00d26a",
+    "local": "Belo Horizonte, MG",
+    "modelo": "Curso técnico",
+    "cargo": "Técnico em Análise e Desenvolvimento de Sistemas",
+    "periodo": "fev/2025 – fev/2027 · 16 de 18 módulos concluídos",
+    "mostrarPeriodo": false,
+    "atual": true,
+    "feitos": [
+      "Fundamentos de programação e algoritmos.",
+      "Fundamentos de bancos de dados.",
+      "Programação back-end/front-end.",
+      "Desenvolvimento de aplicativos mobile.",
+      "Qualidade de software e Experiência do Usuário."
+    ]
+  }
+]

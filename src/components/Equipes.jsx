@@ -3,6 +3,38 @@ import styles from '../css/Equipes.module.css'
 import { Trabalhos } from '../data/Trabalhos.js'
 import { Ensinos } from '../data/Ensinos.js'
 
+// o card de uma equipe
+export function Equipe({ item }) {
+  let status = <span className={`${styles.status} ${styles.concluida}`}>🏁 Concluída</span>
+  if (item.atual) {
+    status = <span className={`${styles.status} ${styles.agora}`}>● Atual</span>
+  }
+
+  // Lista para cada coisa que eu fiz
+  const feitos = []
+  for (const feito of item.feitos) {
+    feitos.push(<li key={feito}>{feito}</li>)
+  }
+
+  return (
+    <article className={styles.equipe} style={{ '--cor': item.cor }}>
+      <header className={styles.topo}>
+        <span className={styles.sigla}>{item.sigla}</span>
+        <div className={styles.nome}>
+          <h3>{item.nome}</h3>
+          <small>{item.local} · {item.modelo}</small>
+        </div>
+        {status}
+      </header>
+
+      <p className={styles.cargo}>{item.cargo}</p>
+      <p className={styles.periodo}>{item.periodo}</p>
+
+      <ul className={styles.feitos}>{feitos}</ul>
+    </article>
+  )
+}
+
 export default function Equipes() {
   const [filtro, setFiltro] = useState('todas')
 
@@ -21,34 +53,7 @@ export default function Equipes() {
   // Card para cada equipe da lista
   const cards = []
   for (const item of lista) {
-    let status = <span className={`${styles.status} ${styles.concluida}`}>🏁 Concluída</span>
-    if (item.atual) {
-      status = <span className={`${styles.status} ${styles.agora}`}>● Atual</span>
-    }
-
-    // Lista para cada coisa que eu fiz
-    const feitos = []
-    for (const feito of item.feitos) {
-      feitos.push(<li key={feito}>{feito}</li>)
-    }
-
-    cards.push(
-      <article key={item.nome} className={`${styles.equipe} ${styles[item.cor]}`}>
-        <header className={styles.topo}>
-          <span className={styles.sigla}>{item.sigla}</span>
-          <div className={styles.nome}>
-            <h3>{item.nome}</h3>
-            <small>{item.local} · {item.modelo}</small>
-          </div>
-          {status}
-        </header>
-
-        <p className={styles.cargo}>{item.cargo}</p>
-        <p className={styles.periodo}>{item.periodo}</p>
-
-        <ul className={styles.feitos}>{feitos}</ul>
-      </article>
-    )
+    cards.push(<Equipe key={item.nome} item={item} />)
   }
 
   // devolve a classe "ativo" só para o filtro marcado (igual ao Header)

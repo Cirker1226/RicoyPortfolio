@@ -1,36 +1,13 @@
-export const Ensinos = [
-    {
-        sigla: 'PUC',
-        cor: 'azul',
-        nome: 'PUC Minas',
-        local: 'Belo Horizonte, MG',
-        modelo: 'Bacharelado',
-        cargo: 'Engenharia de Software',
-        periodo: 'mar/2026 – fev/2030 · 2º de 8 períodos',
-        atual: true,
-        feitos: [
-            'Requisições AJAX e integração com APIs REST.',
-            'Programação modular e orientação a objetos em Java.',
-            'Matemática discreta e lógica proposicional.',
-            'Desenvolvimento de interfaces Web com React, Next.js.',
-            'Fundamentos de arquitetura de computadores.',
-        ],
-    },
-    {
-        sigla: 'PZ',
-        cor: 'verde',
-        nome: 'Proz Educação',
-        local: 'Belo Horizonte, MG',
-        modelo: 'Curso técnico',
-        cargo: 'Técnico em Análise e Desenvolvimento de Sistemas',
-        periodo: 'fev/2025 – fev/2027 · 16 de 18 módulos concluídos',
-        atual: true,
-        feitos: [
-            'Fundamentos de programação e algoritmos.',
-            'Fundamentos de bancos de dados.',
-            'Programação back-end/front-end.',
-            'Desenvolvimento de aplicativos mobile.',
-            'Qualidade de software e Experiência do Usuário.',
-        ],
-    },
-]
+// as academias ficam no Equipes.json, que é o arquivo que o editor (/admin/equipes) altera
+import lista from './Equipes.json'
+import { periodo, TOTAL } from './Temporada.js'
+
+// na faculdade, o período atual vem da Temporada e entra depois da data
+export function completarPeriodo(equipe) {
+  if (equipe.mostrarPeriodo) {
+    return { ...equipe, periodo: `${equipe.periodo} · ${periodo}º de ${TOTAL} períodos` }
+  }
+  return equipe
+}
+
+export const Ensinos = lista.filter((equipe) => equipe.tipo === 'academia').map(completarPeriodo)
