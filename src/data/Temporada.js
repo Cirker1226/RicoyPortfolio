@@ -24,7 +24,7 @@ export const temporada = {
       rodada: 'R2',
       nome: 'GP do 2º Período',
       semestre: '2º semestre · 2026',
-      status: 'atual',
+      status: 'concluida',
       disciplinas: [
         'Arquitetura de Computadores',
         'Cálculo I',
@@ -40,7 +40,7 @@ export const temporada = {
       rodada: 'R3',
       nome: 'GP do 3º Período',
       semestre: '1º semestre · 2027',
-      status: 'proxima',
+      status: 'iniciar',
       disciplinas: [
         'Bancos de Dados',
         'Cálculo II',

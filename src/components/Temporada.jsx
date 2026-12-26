@@ -14,6 +14,9 @@ export default function Temporada() {
     if (etapa.status === 'atual') {
       status = <span className={`${styles.status} ${styles.agora}`}>● Em andamento</span>
     }
+    if (etapa.status === 'iniciar') {
+      status = <span className={`${styles.status} ${styles.aIniciar}`}>A iniciar</span>
+    }
 
     // uma etiqueta para cada disciplina
     const etiquetas = []

@@ -98,6 +98,24 @@
   border-color: #e10600;
 }
 
+/* próximo semestre a começar: bolinha amarela */
+.iniciar .marco {
+  border-color: #ffd400;
+}
+
+/* a bolinha pulsa: um anel amarelo cresce e some
+   (quem pede menos animação no sistema vê a bolinha parada) */
+@media (prefers-reduced-motion: no-preference) {
+  .iniciar .marco {
+    animation: pulsar 1.8s ease-out infinite;
+  }
+}
+
+@keyframes pulsar {
+  from { box-shadow: 0 0 0 0 rgba(255, 212, 0, .6); }
+  70%, to { box-shadow: 0 0 0 14px rgba(255, 212, 0, 0); }
+}
+
 /* card do semestre */
 .card {
   min-width: 0;
@@ -109,6 +127,11 @@
 /* semestre atual: card com borda vermelha */
 .atual .card {
   border-color: #e10600;
+}
+
+/* próximo semestre a começar: card com borda amarela */
+.iniciar .card {
+  border-color: #ffd400;
 }
 
 /* semestres que ainda não começaram ficam um pouco apagados */
@@ -155,6 +178,11 @@
 .agora {
   color: #e10600;
   border-color: #e10600;
+}
+
+.aIniciar {
+  color: #ffd400;
+  border-color: #ffd400;
 }
 
 .prox {
