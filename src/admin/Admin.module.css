@@ -18,15 +18,37 @@
   padding-inline: clamp(12px, 1.5vw, 24px);
 }
 
-.topo {
+/* menu: uma aba para cada tela */
+.menu {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 0 1rem;
+  gap: 0 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #2c2c3a;
 }
 
-.topo h1 {
+.menu a {
+  padding: .6rem 0;
+  font-weight: 600;
+  color: #9a9aab;
+  border-bottom: 3px solid transparent;
+}
+
+.menu a:hover {
+  color: #f2f2f5;
+}
+
+.menu .abaAtiva {
+  color: #f2f2f5;
+  border-bottom-color: #e10600;
+}
+
+.menu .verSite {
+  margin-left: auto;
+}
+
+.titulo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -38,7 +60,7 @@
   text-transform: uppercase;
 }
 
-.topo h1 span {
+.titulo span {
   padding: .15rem .5rem;
   font-family: 'JetBrains Mono', monospace;
   font-size: .9rem;
@@ -46,25 +68,9 @@
   background: #e10600;
 }
 
-.topo a {
-  padding: .6rem 0;
-  font-weight: 600;
-  color: #9a9aab;
-}
-
-.topo a:hover {
-  color: #f2f2f5;
-}
-
 .ajuda {
   margin: .3rem 0 1.25rem;
   color: #9a9aab;
-}
-
-.topo nav {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
 }
 
 .barra a {
@@ -201,6 +207,12 @@
   border-color: #e10600;
 }
 
+/* "+ Criar filtro" */
+.criar {
+  background: none;
+  border-style: dashed;
+}
+
 /* bolinha na cor da medalha */
 .bolinha {
   flex-shrink: 0;
@@ -227,8 +239,203 @@
   height: 100%;
 }
 
+/* Garagem: os cards são os do site; o botão cobre o card inteiro */
+.garagem {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+}
+
+/* as equipes são poucas: os cards se esticam até preencher a linha */
+.garagem.equipes {
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+}
+
+.novoCard {
+  margin-bottom: 1.25rem;
+}
+
+/* os hobbies usam a mesma distribuição do site (".favoritos") */
+.hobbies {
+  isolation: isolate;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+
+.projeto {
+  position: relative;
+  isolation: isolate; /* o botão não passa por cima da barra de publicar */
+}
+
+.projeto > div,
+.projeto article {
+  height: 100%;
+}
+
+.projeto > button {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+/* nas equipes, a borda fica na cor do card; nas outras telas, vermelha */
+.projeto > button:hover {
+  border-color: var(--cor, #e10600);
+}
+
 .opcao img {
   object-fit: contain;
+}
+
+/* campos à esquerda, prévia do site à direita (no celular, a prévia fica embaixo) */
+.duas {
+  isolation: isolate; /* as bolinhas não passam por cima da barra de publicar */
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  align-items: start;
+}
+
+/* na prévia, a seção do site não precisa do espaço de cima */
+.duas section {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.duas > ol {
+  max-width: 820px;
+}
+
+.gps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .5rem;
+  margin-top: .35rem;
+}
+
+.gps .medalha {
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.situacoes {
+  display: grid;
+  gap: .5rem;
+  margin-top: .35rem;
+}
+
+.resumo {
+  padding: 1rem;
+  background: #14141c;
+  border-left: 4px solid #e10600;
+}
+
+@media (max-width: 900px) {
+  .duas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* título de cada parte da tela */
+.parte {
+  margin: 2rem 0 .75rem;
+  font-size: 1.2rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+/* ● Atual e 🏁 Concluída */
+.sinal {
+  color: #e10600;
+}
+
+/* seletor de cor da equipe */
+.campo .cor {
+  height: 48px;
+  padding: .3rem;
+  cursor: pointer;
+}
+
+/* fotos de um hobby */
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+  margin: .35rem 0 1rem;
+  list-style: none;
+}
+
+.fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.fotos button {
+  width: 100%;
+}
+
+/* canais do rádio e números do piloto */
+.canais {
+  margin-bottom: 1rem;
+  list-style: none;
+  border: 1px solid #2c2c3a;
+}
+
+.canais li + li {
+  border-top: 1px solid #2c2c3a;
+}
+
+.canais button {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  min-height: 52px;
+  padding: .5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: inherit;
+  background: #14141c;
+  border: 0;
+  cursor: pointer;
+}
+
+.canais button:hover {
+  background: #20202c;
+}
+
+.canais i {
+  color: #e10600;
+}
+
+.canais small {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: #9a9aab;
+}
+
+/* ícones para escolher no canal */
+.icones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: .5rem;
+  margin-top: .35rem;
+}
+
+.icones .medalha {
+  justify-content: center;
+  padding: 0;
+  font-size: 1.3rem;
 }
 
 /* Barra de salvar, presa embaixo */
@@ -303,7 +510,49 @@
   border: 0;
 }
 
-.campo > input {
+.previaProjeto {
+  max-width: 340px;
+  margin: 0 auto 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* escolher foto: o campo padrão some, mas continua funcionando com o teclado */
+.foto {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+/* na ficha do piloto, o botão fica alinhado com os campos */
+.duas .foto {
+  justify-content: flex-start;
+}
+
+.foto label {
+  display: grid;
+  place-items: center;
+}
+
+.foto input {
+  position: absolute;
+  width: 1px;
+  opacity: 0;
+}
+
+.foto label:has(input:focus-visible) {
+  outline: 2px solid #e10600;
+  outline-offset: 2px;
+}
+
+.campo small {
+  font-weight: 400;
+  color: #9a9aab;
+}
+
+.campo > input,
+.campo > textarea,
+.campo > select {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -315,6 +564,10 @@
   color: #f2f2f5;
   background: #0b0b0f;
   border: 1px solid #4a4a5c;
+}
+
+.campo > textarea {
+  resize: vertical;
 }
 
 .campo > input::placeholder {
@@ -414,8 +667,14 @@
   margin-right: auto;
 }
 
-/* celular: dois troféus por linha, como no site */
+/* celular */
 @media (max-width: 480px) {
+  .menu {
+    gap: 0 .8rem;
+    font-size: .9rem;
+  }
+
+  /* dois troféus por linha, como no site */
   .estante {
     grid-template-columns: repeat(2, 1fr);
     gap: .75rem;
