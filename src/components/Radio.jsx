@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import styles from '../css/Radio.module.css'
 import Monitor from './Monitor.jsx'
 import { radio } from '../data/Radio.js'
@@ -7,9 +7,26 @@ export default function Radio() {
   // canal que aparece no monitor: muda ao passar o mouse, tocar ou usar o teclado
   const [sintonizado, setSintonizado] = useState(0)
 
-  // copia o texto do canal para a área de transferência
-  function copiar(canal) {
-    navigator.clipboard.writeText(canal.copiar)
+  // nome do canal que acabou de ser copiado: o botão dele mostra "Copiado ✓"
+  const [copiado, setCopiado] = useState('')
+
+  // o aviso some depois de 2 segundos
+  useEffect(() => {
+    if (copiado === '') {
+      return
+    }
+    const timer = setTimeout(() => setCopiado(''), 2000)
+    return () => clearTimeout(timer)
+  }, [copiado])
+
+  // copia o texto do canal e só avisa se deu certo
+  async function copiar(canal) {
+    try {
+      await navigator.clipboard.writeText(canal.copiar)
+      setCopiado(canal.nome)
+    } catch {
+      setCopiado('')
+    }
   }
 
   // um item da lista para cada canal
@@ -22,6 +39,9 @@ export default function Radio() {
     if (canal.acao === 'copiar') {
       textoAcao = 'Copiar'
     }
+    if (copiado === canal.nome) {
+      textoAcao = 'Copiado ✓'
+    }
 
     const conteudo = (
       <>
@@ -32,7 +52,7 @@ export default function Radio() {
           <strong>{canal.nome}</strong>
           <small>{canal.texto}</small>
         </span>
-        <span className={styles.acao}>{textoAcao}</span>
+        <span className={styles.acao} aria-live="polite">{textoAcao}</span>
       </>
     )
 
