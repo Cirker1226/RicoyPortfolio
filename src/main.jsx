@@ -20,6 +20,7 @@ if (window.location.pathname.startsWith('/admin')) {
   const { escolherTela } = await import('./admin/rotas.js')
   const telas = {
     '/admin': () => import('./admin/Entrar.jsx'),
+    '/admin/menu': () => import('./admin/TelaMenu.jsx'),
     '/admin/piloto': () => import('./admin/TelaPiloto.jsx'),
     '/admin/hobbies': () => import('./admin/TelaHobbies.jsx'),
     '/admin/trofeus': () => import('./admin/TelaTrofeus.jsx'),
