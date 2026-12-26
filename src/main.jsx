@@ -21,6 +21,7 @@ if (window.location.pathname.startsWith('/admin')) {
   const telas = {
     '/admin': () => import('./admin/Entrar.jsx'),
     '/admin/piloto': () => import('./admin/TelaPiloto.jsx'),
+    '/admin/hobbies': () => import('./admin/TelaHobbies.jsx'),
     '/admin/trofeus': () => import('./admin/TelaTrofeus.jsx'),
     '/admin/projetos': () => import('./admin/TelaProjetos.jsx'),
     '/admin/temporada': () => import('./admin/TelaTemporada.jsx'),
