@@ -66,12 +66,6 @@
     "ano": 2026
   },
   {
-    "tech": "SQL / MySQL",
-    "icone": "mysql-original",
-    "medalha": "bronze",
-    "ano": 2027
-  },
-  {
     "tech": "TypeScript",
     "icone": "typescript-plain",
     "medalha": "futuro",
@@ -172,5 +166,11 @@
     "icone": "dotnetcore-plain",
     "medalha": "futuro",
     "ano": 2028
+  },
+  {
+    "tech": "SQL / MySQL",
+    "icone": "mysql-original",
+    "medalha": "futuro",
+    "ano": 2027
   }
 ]
