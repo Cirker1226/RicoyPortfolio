@@ -13,16 +13,24 @@ import '@fontsource/titillium-web/900.css'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 import './css/global.css'
 
-createRoot(document.getElementById('root')).render(
-  <>
-    <Header />
-      <Grid />
-      <Piloto />
-      <Hobbies />
-      <Trofeus />
-      <Garagem />
-      <Equipes />
-      <Temporada />
-    <Radio />
-  </>
-)
+const raiz = createRoot(document.getElementById('root'))
+
+// /admin abre o editor, que só é baixado por quem entra nesse endereço
+if (window.location.pathname.startsWith('/admin')) {
+  const { default: Admin } = await import('./admin/Admin.jsx')
+  raiz.render(<Admin />)
+} else {
+  raiz.render(
+    <>
+      <Header />
+        <Grid />
+        <Piloto />
+        <Hobbies />
+        <Trofeus />
+        <Garagem />
+        <Equipes />
+        <Temporada />
+      <Radio />
+    </>
+  )
+}

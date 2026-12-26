@@ -1,0 +1,423 @@
+/* Editor do portfólio (/admin): uma Sala de Troféus editável, com botões grandes para o celular.
+   O desenho de cada troféu vem do Trofeus.module.css, o mesmo do site. */
+.pagina {
+  --ouro: #f5c542;
+  --prata: #c9ced6;
+  --bronze: #cd7f32;
+
+  color-scheme: dark; /* barras de rolagem escuras */
+  min-height: 100vh;
+  padding: 1.5rem 0 8rem; /* embaixo, espaço para a barra de salvar */
+  font-family: 'Titillium Web', system-ui, sans-serif;
+  line-height: 1.5;
+  color: #f2f2f5;
+}
+
+/* ocupa a tela toda (sem o espaço lateral que o global.css dá às seções do site) */
+:global(#root) > .pagina {
+  padding-inline: clamp(12px, 1.5vw, 24px);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1rem;
+}
+
+.topo h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1rem;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.topo h1 span {
+  padding: .15rem .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .9rem;
+  font-style: normal;
+  background: #e10600;
+}
+
+.topo a {
+  padding: .6rem 0;
+  font-weight: 600;
+  color: #9a9aab;
+}
+
+.topo a:hover {
+  color: #f2f2f5;
+}
+
+.ajuda {
+  margin: .3rem 0 1.25rem;
+  color: #9a9aab;
+}
+
+.topo nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.barra a {
+  text-decoration: underline;
+}
+
+/* Tela de login */
+.entrar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.entrar h1 {
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.entrar p,
+.voltar {
+  color: #9a9aab;
+}
+
+.entrar .erro {
+  color: #ff6b66;
+}
+
+.voltar {
+  padding: .6rem;
+}
+
+/* Botões */
+.botao {
+  min-height: 44px;
+  padding: .5rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: #f2f2f5;
+  background: #20202c;
+  border: 1px solid #2c2c3a;
+  cursor: pointer;
+}
+
+.botao:hover {
+  filter: brightness(1.15);
+}
+
+.botao:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.primario {
+  background: #e10600;
+  border-color: #e10600;
+}
+
+.perigo {
+  color: #ff6b66;
+  border-color: #ff6b66;
+}
+
+/* paralelogramo, igual aos botões do Grid */
+.inclinado {
+  padding: .7rem 1.7rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.link {
+  min-height: 44px;
+  padding: 0 .3rem;
+  font: inherit;
+  font-weight: 600;
+  color: #9a9aab;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.pagina :focus-visible {
+  outline: 2px solid #e10600;
+  outline-offset: 2px;
+}
+
+.pagina .primario:focus-visible {
+  outline-color: #f2f2f5;
+  outline-offset: -5px; /* por dentro, para o corte inclinado não esconder */
+}
+
+/* Filtros */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.25rem 0;
+}
+
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .4rem 1rem;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #f2f2f5;
+  background: #20202c;
+  border: 1px solid #2c2c3a;
+  cursor: pointer;
+}
+
+.filtro:hover {
+  border-color: #9a9aab;
+}
+
+.filtro small {
+  color: #9a9aab;
+}
+
+.filtro.ativo {
+  background: #0b0b0f;
+  border-color: #e10600;
+}
+
+/* bolinha na cor da medalha */
+.bolinha {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.bolinha.ouro { background: var(--ouro); }
+.bolinha.prata { background: var(--prata); }
+.bolinha.bronze { background: var(--bronze); }
+.bolinha.futuro { border: 2px dashed #9a9aab; }
+
+/* Estante */
+.estante {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.estante button {
+  width: 100%;
+  height: 100%;
+}
+
+.opcao img {
+  object-fit: contain;
+}
+
+/* Barra de salvar, presa embaixo */
+.barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: .8rem 1rem;
+  background: #14141c;
+  border-top: 1px solid #2c2c3a;
+}
+
+.barra.visivel {
+  display: flex;
+}
+
+.certo {
+  color: #00d26a;
+}
+
+.erro {
+  color: #ff6b66;
+}
+
+/* Formulário: painel que ocupa a lateral direita (no celular, a tela toda) */
+.janela {
+  width: min(460px, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 1.5rem 1.5rem 0;
+  overflow-y: auto;
+  font: inherit;
+  color: inherit;
+  background: #14141c;
+  border: 0;
+  border-left: 4px solid #e10600;
+}
+
+.janela::backdrop {
+  background: rgba(0, 0, 0, .7);
+}
+
+.janela h2 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.previa {
+  width: 190px;
+  margin: 0 auto 1.25rem;
+}
+
+.previa > div {
+  cursor: default;
+}
+
+.campo {
+  display: block;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  border: 0;
+}
+
+.campo > input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .35rem;
+  padding: .5rem .8rem;
+  font: inherit;
+  font-size: 1rem; /* menos que isso, o iPhone dá zoom ao tocar */
+  font-weight: 400;
+  color: #f2f2f5;
+  background: #0b0b0f;
+  border: 1px solid #4a4a5c;
+}
+
+.campo > input::placeholder {
+  color: #9a9aab;
+}
+
+.campo p {
+  font-weight: 400;
+}
+
+.medalhas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .5rem;
+  margin-top: .35rem;
+}
+
+.medalha {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  background: #20202c;
+  border: 1px solid #2c2c3a;
+  cursor: pointer;
+}
+
+/* o círculo padrão some, mas o teclado e o leitor de tela continuam usando ele */
+.medalha input {
+  position: absolute;
+  opacity: 0;
+}
+
+.medalha:has(input:checked) {
+  background: #0b0b0f;
+  border-color: #e10600;
+}
+
+.medalha:has(input:focus-visible) {
+  outline: 2px solid #f2f2f5;
+  outline-offset: 2px;
+}
+
+.escolhido {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: .35rem 0 .6rem;
+  font-weight: 400;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: .5rem;
+  margin: .6rem 0;
+}
+
+.opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  min-width: 0;
+  padding: .6rem .3rem;
+  font: inherit;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+  color: #111;
+  background: #c9ced6;
+  border: 3px solid #c9ced6;
+  cursor: pointer;
+}
+
+.opcao.ativo {
+  border-color: #e10600;
+}
+
+/* botões sempre à vista, no pé do painel */
+.acoes {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .6rem;
+  margin: 1.25rem -1.5rem 0;
+  padding: 1rem 1.5rem;
+  background: #14141c;
+  border-top: 1px solid #2c2c3a;
+}
+
+/* "Apagar" fica longe do botão principal */
+.acoes > .link,
+.acoes > .perigo {
+  margin-right: auto;
+}
+
+/* celular: dois troféus por linha, como no site */
+@media (max-width: 480px) {
+  .estante {
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+  }
+}

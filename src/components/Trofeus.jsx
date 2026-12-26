@@ -20,14 +20,15 @@ function urlIcone(icone) {
 }
 
 // desenho da taça: "currentColor" pega a cor da medalha pelo CSS
-function Taca({ icone }) {
+export function Taca({ icone }) {
   return (
     <svg viewBox="0 0 64 80" aria-hidden="true">
       <path d="M17 10H8c0 10 4 16 11 17" fill="none" stroke="currentColor" strokeWidth="4" />
       <path d="M47 10h9c0 10-4 16-11 17" fill="none" stroke="currentColor" strokeWidth="4" />
       <path d="M16 5h32v15c0 11-7 20-16 20S16 31 16 20z" fill="currentColor" />
       <path d="M21 9v12" stroke="#fff" strokeOpacity=".45" strokeWidth="3" strokeLinecap="round" />
-      <image href={urlIcone(icone)} x="24" y="10" width="17" height="17" className={styles.gravado} />
+      {/* troféu cadastrado sem ícone fica só com a taça */}
+      {icone && <image href={urlIcone(icone)} x="24" y="10" width="17" height="17" className={styles.gravado} />}
       <rect x="28" y="40" width="8" height="11" fill="currentColor" />
       <path d="M21 51h22l3 8H18z" fill="currentColor" />
       <rect x="13" y="59" width="38" height="14" rx="2" fill="#2a2a36" stroke="#3a3a48" />

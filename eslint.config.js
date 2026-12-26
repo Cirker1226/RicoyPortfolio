@@ -18,4 +18,9 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  // arquivos que rodam no Node, e não no navegador
+  {
+    files: ['servidor/**/*.js', 'api/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
 ])
