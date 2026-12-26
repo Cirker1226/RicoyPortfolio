@@ -1,0 +1,28 @@
+{
+  "foto": "image.png",
+  "numeros": [
+    {
+      "nome": "Experiências",
+      "conta": "equipes",
+      "valor": ""
+    },
+    {
+      "nome": "Projetos Desenvolvidos",
+      "conta": "projetos",
+      "valor": ""
+    },
+    {
+      "nome": "Litros de café consumidos",
+      "conta": "",
+      "valor": "120"
+    }
+  ],
+  "subtitulo": "Quem está atrás do volante (ou do teclado).",
+  "equipe": "PUC Minas",
+  "categoria": "Eng. de Software",
+  "tecnico": "ADS · Proz Educação",
+  "cidade": "Belo Horizonte",
+  "estado": "MG",
+  "status": "Extensionista na WebTech",
+  "bio": "Meu primeiro contato com a tecnologia foi em 2018, com um console de videogame. Com o tempo, a diversão virou curiosidade sobre o que acontece por trás da tela. Em 2020 ganhei meu primeiro computador e, em 2023, escrevi minhas primeiras linhas de código. Hoje curso Engenharia de Software na PUC Minas e o Técnico em Análise e Desenvolvimento de Sistemas na Proz. Meu foco é seguir evoluindo para, em breve, atuar profissionalmente na área."
+}

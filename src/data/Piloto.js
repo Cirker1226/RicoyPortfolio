@@ -1,20 +1,18 @@
-export const piloto = {
-  secao: '01',
-  titulo: 'Ficha do Piloto',
-  subtitulo: 'Quem está atrás do volante (ou do teclado).',
+// os textos ficam no Piloto.json, que é o arquivo que o editor (/admin/piloto) altera
+import dados from './Piloto.json'
+import { periodo, TOTAL } from './Temporada.js'
 
-  equipe: 'PUC Minas',
-  categoria: 'Eng. de Software',
-  periodo: '2º de 8',
-  tecnico: 'ADS · Proz Educação',
-  base: 'Belo Horizonte, MG',
-  status: '● Extensionista na WebTech',
-
-  bio: `Meu primeiro contato com a tecnologia foi em 2018, com um console de videogame.
-  Com o tempo, a diversão virou curiosidade sobre o que acontece por trás da tela.
-  Em 2020 ganhei meu primeiro computador e, em 2023, escrevi minhas primeiras linhas de código.
-  Hoje curso Engenharia de Software na PUC Minas e o Técnico em Análise e Desenvolvimento de Sistemas na Proz.
-  Meu foco é seguir evoluindo para, em breve, atuar profissionalmente na área.`,
-
-  cafe: 120,
+// completa os textos do arquivo com o que é calculado
+export function montarPiloto(textos) {
+  return {
+    ...textos,
+    secao: '01',
+    titulo: 'Ficha do Piloto',
+    foto: `/${textos.foto}`,
+    periodo: `${periodo}º de ${TOTAL}`,
+    base: `${textos.cidade}, ${textos.estado}`,
+    status: `● ${textos.status}`,
+  }
 }
+
+export const piloto = montarPiloto(dados)
