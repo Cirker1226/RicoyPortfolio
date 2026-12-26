@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import styles from '../css/Garagem.module.css'
 import { garagem } from '../data/Garagem.js'
+import { filtrosComItens, passaNoFiltro } from '../data/filtros.js'
 
 // quantas linhas de projetos aparecem antes do "Ver mais"
 const LINHAS = 2
@@ -14,7 +15,7 @@ const nomes = {
   duro: 'Duro',
 }
 
-function Projeto({ projeto, posicao }) {
+export function Projeto({ projeto, posicao }) {
     let foto = <div className={styles.semFoto}>screenshot do projeto</div>
     if (projeto.imagem !== '') {
         foto = (
@@ -92,7 +93,7 @@ export default function Garagem() {
         
         const projeto = garagem.lista[i]
 
-        if (filtro === 'todos' || projeto.pneu === filtro) {
+        if (passaNoFiltro(projeto, projeto.pneu, filtro)) {
             // push para inclui-r no array
             cards.push(<Projeto key={projeto.nome} projeto={projeto} posicao={i + 1} />)
     }
@@ -132,6 +133,14 @@ export default function Garagem() {
     return styles.filtro
   }
 
+  // filtros criados no editor
+  const criados = []
+  for (const { nome, cor } of filtrosComItens(garagem)) {
+    criados.push(
+      <button key={nome} className={classeFiltro(nome)} onClick={() => escolher(nome)}><i className={styles.bolinha} style={{ borderColor: cor }} />{nome}</button>
+    )
+  }
+
   return (
     <section className={styles.secao} id="garagem">
       <h2 className={styles.titulo}><span>{garagem.secao}</span> {garagem.titulo}</h2>
@@ -142,6 +151,7 @@ export default function Garagem() {
         <button className={classeFiltro('macio')} onClick={() => escolher('macio')}><i className={`${styles.bolinha} ${styles.macio}`} />Front-end</button>
         <button className={classeFiltro('medio')} onClick={() => escolher('medio')}><i className={`${styles.bolinha} ${styles.medio}`} />Back-end</button>
         <button className={classeFiltro('duro')} onClick={() => escolher('duro')}><i className={`${styles.bolinha} ${styles.duro}`} />Full-stack</button>
+        {criados}
       </div>
 
       <div className={styles.projetos} ref={grade}>
