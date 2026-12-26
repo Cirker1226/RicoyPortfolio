@@ -35,9 +35,21 @@
 }
 
 .favoritos {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
+}
+
+/* até 3 por linha; se sobrar espaço na última linha, os cards crescem */
+.favoritos > * {
+  flex: 1 1 calc(100% / 3 - 1.5rem);
+  min-width: 0;
+}
+
+/* com 4 cards ficam 2 em cada linha, em vez de 3 e 1 */
+.favoritos > :first-child:nth-last-child(4),
+.favoritos > :first-child:nth-last-child(4) ~ * {
+  flex-basis: calc(50% - 1.5rem);
 }
 
 /* Card */
@@ -197,7 +209,7 @@
 /* tablet: um card embaixo do outro */
 @media (max-width: 960px) {
   .favoritos {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .fav {
