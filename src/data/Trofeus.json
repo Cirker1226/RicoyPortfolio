@@ -66,14 +66,14 @@
     "ano": 2026
   },
   {
-    "tech": "TypeScript",
-    "icone": "typescript-plain",
-    "medalha": "futuro",
+    "tech": "SQL / MySQL",
+    "icone": "mysql-original",
+    "medalha": "bronze",
     "ano": 2027
   },
   {
-    "tech": "SQL / MySQL",
-    "icone": "mysql-original",
+    "tech": "TypeScript",
+    "icone": "typescript-plain",
     "medalha": "futuro",
     "ano": 2027
   },
