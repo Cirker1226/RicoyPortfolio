@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import styles from './Admin.module.css'
-import { TELAS } from './rotas.js'
+import { MENU, TELAS } from './rotas.js'
 
 // o que as telas do editor têm em comum: menu, título e a barra de publicar
 // "erro" é um problema nos campos da tela: aparece na barra e trava o botão
@@ -33,6 +33,7 @@ export default function Moldura({ titulo, ajuda, editor, erro, aoSalvar, childre
   return (
     <main className={styles.pagina}>
       <nav className={styles.menu}>
+        <a href={MENU}>☰ Menu</a>
         {abas}
         <a href="/" className={styles.verSite}>Ver site ↗</a>
         {salvos !== null && !local && <button className={styles.link} onClick={sair}>Sair</button>}
