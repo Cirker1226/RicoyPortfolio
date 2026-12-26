@@ -17,17 +17,17 @@ const raiz = createRoot(document.getElementById('root'))
 
 // /admin abre o editor, que só é baixado por quem entra nesse endereço
 if (window.location.pathname.startsWith('/admin')) {
-  const { escolherTela } = await import('./admin/rotas.js')
+  const { escolherTela } = await import('./admin/utils/rotas.js')
   const telas = {
-    '/admin': () => import('./admin/Entrar.jsx'),
-    '/admin/menu': () => import('./admin/TelaMenu.jsx'),
-    '/admin/piloto': () => import('./admin/TelaPiloto.jsx'),
-    '/admin/hobbies': () => import('./admin/TelaHobbies.jsx'),
-    '/admin/trofeus': () => import('./admin/TelaTrofeus.jsx'),
-    '/admin/projetos': () => import('./admin/TelaProjetos.jsx'),
-    '/admin/equipes': () => import('./admin/TelaEquipes.jsx'),
-    '/admin/temporada': () => import('./admin/TelaTemporada.jsx'),
-    '/admin/radio': () => import('./admin/TelaRadio.jsx'),
+    '/admin': () => import('./admin/telas/Entrar.jsx'),
+    '/admin/menu': () => import('./admin/telas/TelaMenu.jsx'),
+    '/admin/piloto': () => import('./admin/telas/TelaPiloto.jsx'),
+    '/admin/hobbies': () => import('./admin/telas/TelaHobbies.jsx'),
+    '/admin/trofeus': () => import('./admin/telas/TelaTrofeus.jsx'),
+    '/admin/projetos': () => import('./admin/telas/TelaProjetos.jsx'),
+    '/admin/equipes': () => import('./admin/telas/TelaEquipes.jsx'),
+    '/admin/temporada': () => import('./admin/telas/TelaTemporada.jsx'),
+    '/admin/radio': () => import('./admin/telas/TelaRadio.jsx'),
   }
   const { default: Tela } = await telas[escolherTela()]()
   raiz.render(<Tela />)

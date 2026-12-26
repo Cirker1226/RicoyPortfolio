@@ -1,7 +1,5 @@
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto'
 
-// Cookies criptografados: o navegador guarda, mas só o servidor consegue ler ou criar
-
 function chave(segredo) {
   return Buffer.from(hkdfSync('sha256', segredo, '', 'editor-do-portfolio', 32))
 }
@@ -15,7 +13,6 @@ export function fechar(dados, tipo, segundos, segredo) {
   return Buffer.concat([iv, cifra.getAuthTag(), fechado]).toString('base64url')
 }
 
-// devolve os dados, ou null se o cookie for falso, de outro tipo ou estiver vencido
 export function abrir(texto, tipo, segredo) {
   try {
     const partes = Buffer.from(texto, 'base64url')

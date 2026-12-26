@@ -1,21 +1,16 @@
 import styles from '../css/Temporada.module.css'
-import { temporada } from '../data/Temporada.js'
+import { temporada } from '../utils/dados.js'
 
-// uma etapa (semestre): bolinha à esquerda e card à direita
+const STATUS = {
+  concluida: { nome: '🏁 Concluída', classe: styles.ok },
+  atual: { nome: '● Em andamento', classe: styles.agora },
+  iniciar: { nome: 'A iniciar', classe: styles.aIniciar },
+  proxima: { nome: 'A disputar', classe: styles.prox },
+}
+
 export function Etapa({ etapa }) {
-  // etiqueta de status do semestre
-  let status = <span className={`${styles.status} ${styles.prox}`}>A disputar</span>
-  if (etapa.status === 'concluida') {
-    status = <span className={`${styles.status} ${styles.ok}`}>🏁 Concluída</span>
-  }
-  if (etapa.status === 'atual') {
-    status = <span className={`${styles.status} ${styles.agora}`}>● Em andamento</span>
-  }
-  if (etapa.status === 'iniciar') {
-    status = <span className={`${styles.status} ${styles.aIniciar}`}>A iniciar</span>
-  }
+  const status = STATUS[etapa.status]
 
-  // uma etiqueta para cada disciplina
   const etiquetas = []
   for (const disciplina of etapa.disciplinas) {
     etiquetas.push(<span key={disciplina} className={styles.etiqueta}>{disciplina}</span>)
@@ -27,7 +22,7 @@ export function Etapa({ etapa }) {
       <div className={styles.card}>
         <header className={styles.topo}>
           <h3>{etapa.nome}</h3>
-          {status}
+          <span className={`${styles.status} ${status.classe}`}>{status.nome}</span>
         </header>
         <p className={styles.rodada}>
           {etapa.semestre} · {etapa.disciplinas.length} disciplinas
@@ -39,7 +34,6 @@ export function Etapa({ etapa }) {
 }
 
 export default function Temporada() {
-  // monta uma etapa para cada item de temporada.etapas
   const etapas = []
   for (const etapa of temporada.etapas) {
     etapas.push(<Etapa key={etapa.rodada} etapa={etapa} />)
@@ -55,7 +49,6 @@ export default function Temporada() {
       <ol className={styles.calendario}>
         {etapas}
 
-        {/* a última etapa: a formatura */}
         <li className={`${styles.etapa} ${styles.final}`}>
           <div className={styles.marco}>🏁</div>
           <div className={styles.card}>

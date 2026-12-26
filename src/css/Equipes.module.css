@@ -1,6 +1,6 @@
 /* Seção */
 .secao {
-  padding: 80px 0 100px; /* em cima 80px, embaixo 100px */
+  padding: 80px 0 100px;
   font-family: 'Titillium Web', system-ui, sans-serif;
   line-height: 1.6;
   color: #f2f2f5;
@@ -34,7 +34,6 @@
   color: #9a9aab;
 }
 
-/* Filtros (iguais aos da Garagem) */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -69,10 +68,6 @@
 }
 
 /* ===== Card ===== */
-/* A cor da "pintura" de cada equipe vem do Equipes.json, em --cor,
-   e fica no "color" do card.
-   As peças coloridas usam "currentColor", que quer dizer
-   "a cor do texto aqui", ou seja, a cor da equipe. */
 .equipe {
   position: relative;
   display: flex;
@@ -85,7 +80,6 @@
   transition: transform .3s, border-color .3s;
 }
 
-/* faixa da "pintura" no topo do card */
 .equipe::before {
   content: '';
   position: absolute;
@@ -98,7 +92,6 @@
 
 .equipe:hover { transform: translateY(-4px); border-color: currentColor; }
 
-/* Topo: sigla, nome e status */
 .topo {
   display: flex;
   align-items: center;
@@ -106,7 +99,6 @@
   margin-bottom: 1.2rem;
 }
 
-/* sigla em paralelogramo, na cor da equipe */
 .sigla {
   flex-shrink: 0;
   min-width: 52px;
@@ -137,7 +129,6 @@
   color: #9a9aab;
 }
 
-/* etiqueta "Atual" / "Concluída" */
 .status {
   align-self: flex-start;
   padding: .15rem .5rem;
@@ -149,7 +140,6 @@
 .agora     { color: #e10600; border-color: #e10600; }
 .concluida { color: #00d26a; border-color: #00d26a; }
 
-/* o cargo fica em destaque, na cor da equipe (é o que o recrutador procura) */
 .cargo {
   font-size: 1.15rem;
   font-weight: 700;
@@ -164,7 +154,6 @@
   color: #9a9aab;
 }
 
-/* lista do que você fez */
 .feitos {
   display: flex;
   flex-direction: column;
@@ -178,7 +167,6 @@
   font-size: .95rem;
   color: #9a9aab;
 }
-/* tracinho inclinado na cor da equipe antes de cada linha */
 .feitos li::before {
   content: '';
   flex-shrink: 0;
@@ -189,12 +177,11 @@
   transform: skewX(-20deg);
 }
 
-/* habilidades */
 .etiquetas {
   display: flex;
   flex-wrap: wrap;
   gap: .4rem;
-  margin-top: auto; /* empurra para o fim do card */
+  margin-top: auto;
 }
 
 .etiqueta {
@@ -208,7 +195,6 @@
 
 /* ===== RESPONSIVIDADE ===== */
 
-/* menos espaço em cima e embaixo da seção */
 @media (max-width: 900px) {
   .secao {
     padding-top: 56px;
@@ -216,24 +202,20 @@
   }
 }
 
-/* celular */
 @media (max-width: 480px) {
   .equipe {
     padding: 1.3rem 1.2rem 1.2rem;
   }
 
-  /* o status desce para baixo do nome */
   .topo {
     flex-wrap: wrap;
   }
 
-  /* o nome ocupa o resto da linha da sigla */
   .nome {
     flex-basis: calc(100% - 52px - 1rem);
   }
 }
 
-/* quem pede menos animação no sistema não vê os movimentos */
 @media (prefers-reduced-motion: reduce) {
   .equipe {
     transition: none;

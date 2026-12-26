@@ -53,7 +53,7 @@ Portfólio pessoal com tema de **Fórmula 1**, feito em **React + Vite**. Cada p
 
 Sou estudante de **Engenharia de Software na PUC Minas** e criei este portfólio para reunir meus projetos, as tecnologias que já usei e minhas experiências em um só lugar, de um jeito que tivesse a minha cara: apaixonado por F1, transformei o site inteiro em um fim de semana de corrida.
 
-O objetivo é ter uma vitrine simples de manter: **todo o conteúdo fica em arquivos de dados** (`src/data`), então adicionar um projeto, um troféu ou uma experiência é só editar um objeto JavaScript, sem mexer nos componentes.
+O objetivo é ter uma vitrine simples de manter: **todo o conteúdo fica em arquivos de dados** (`src/data`), então adicionar um projeto, um troféu ou uma experiência é só editar um arquivo JSON, sem mexer nos componentes.
 
 ---
 
@@ -116,14 +116,14 @@ flowchart LR
     B --> K[Radio]
 
     subgraph dados [src/data]
-        D1[Grid.js]
-        D2[Piloto.js / Informacoes.js]
-        D3[Hobbies.js]
-        D4[Trofeus.js]
-        D5[Garagem.js]
-        D6[Trabalhos.js / Ensinos.js]
-        D7[Temporada.js]
-        D8[Radio.js]
+        D1[Grid.json]
+        D2[Piloto.json / Informacoes.json]
+        D3[Hobbies.json]
+        D4[Trofeus.json]
+        D5[Garagem.json]
+        D6[Equipes.json]
+        D7[Temporada.json / Semestres.json]
+        D8[Radio.json]
     end
 
     D --- D1
@@ -141,7 +141,7 @@ Cada componente segue o mesmo padrão de três arquivos:
 ```
 src/components/Garagem.jsx      → estrutura (JSX)
 src/css/Garagem.module.css      → estilo e responsividade
-src/data/Garagem.js             → conteúdo (textos, links, imagens)
+src/data/Garagem.json           → conteúdo (textos, links, imagens)
 ```
 
 ---
@@ -210,6 +210,7 @@ RicoyPortfolio/
 │   ├── icon.png             # logo e favicon
 │   └── image.png            # foto da Ficha do Piloto
 ├── src/
+│   ├── admin/               # editor do portfólio (/admin): telas, formularios, components, regras, hooks, utils e css
 │   ├── components/          # um componente React por seção
 │   │   ├── Header.jsx
 │   │   ├── Grid.jsx
@@ -221,7 +222,8 @@ RicoyPortfolio/
 │   │   ├── Temporada.jsx
 │   │   └── Radio.jsx
 │   ├── css/                 # um CSS Module por componente + global.css
-│   ├── data/                # conteúdo de cada seção
+│   ├── data/                # conteúdo de cada seção (só .json)
+│   ├── utils/               # contas e filtros que usam o conteúdo
 │   └── main.jsx             # ponto de entrada: monta todas as seções
 ├── eslint.config.js
 ├── index.html

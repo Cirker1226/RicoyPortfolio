@@ -89,20 +89,18 @@
   transform: scaleX(1);
 }
 
-/* ícone e número de cada link: só no menu do celular */
 .icone,
 .numero {
   display: none;
 }
 
-/* Três tracinhos (escondidos no computador) */
 .tracinhos {
   display: none;
   place-items: center;
   width: 44px;
   height: 44px;
   margin-left: auto;
-  margin-right: -8px; /* o desenho encosta na lateral, mas a área de toque é maior */
+  margin-right: -8px;
   font-size: 1.8rem;
   color: #f2f2f5;
   background: none;
@@ -112,7 +110,6 @@
 
 /* ===== RESPONSIVIDADE ===== */
 
-/* notebook pequeno: menu mais apertado para caber */
 @media (max-width: 1100px) {
   .topo {
     gap: 1rem;
@@ -127,27 +124,25 @@
   }
 }
 
-/* tablet e celular: o menu fica escondido e abre pelos três tracinhos */
 @media (max-width: 900px) {
   .tracinhos {
     display: grid;
   }
 
-  /* ocupa a largura toda, logo abaixo do topo */
   .menu {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    z-index: -1; /* a sombra não cobre a logo */
+    z-index: -1;
     flex-direction: column;
     gap: 0;
-    max-height: calc(100vh - 68px); /* celular deitado: o menu rola */
+    max-height: calc(100vh - 68px);
     overflow-y: auto;
     background: #111117;
-    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .65); /* escurece o resto da página */
-    clip-path: inset(0 0 -100vmax); /* mas não o que está acima do menu */
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .65);
+    clip-path: inset(0 0 -100vmax);
   }
 
   .menu.aberto {
@@ -159,7 +154,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: .85rem clamp(16px, 6vw, 96px); /* alinhado com as seções */
+    padding: .85rem clamp(16px, 6vw, 96px);
     font-size: 1.15rem;
     font-weight: 900;
     font-style: italic;
@@ -182,7 +177,6 @@
     color: #9a9aab;
   }
 
-  /* número da seção, igual ao da etiqueta do título */
   .numero {
     display: block;
     margin-left: auto;
@@ -197,12 +191,10 @@
     background: #20202c;
   }
 
-  /* aqui não tem a linha embaixo do link */
   .menu a::after {
     display: none;
   }
 
-  /* seção marcada: fundo mais claro, faixa e ícone vermelhos */
   .menu a.ativo {
     color: #fff;
     background: #20202c;
@@ -221,14 +213,12 @@
   }
 }
 
-/* quem pede menos animação no sistema vê o menu abrir direto */
 @media (prefers-reduced-motion: reduce) {
   .menu.aberto {
     animation: none;
   }
 }
 
-/* celular pequeno: logo menor */
 @media (max-width: 480px) {
   .logoTexto {
     font-size: 1rem;

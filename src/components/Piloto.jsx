@@ -1,17 +1,11 @@
 import styles from '../css/Piloto.module.css'
-import { piloto } from '../data/Piloto.js'
-import { Informacoes } from '../data/Informacoes.js'
-import { garagem } from '../data/Garagem.js'
-import { Trabalhos } from '../data/Trabalhos.js'
+import { piloto, Informacoes, garagem, Trabalhos } from '../utils/dados.js'
 
-// números que o site conta sozinho:
-// equipes = filtro "Equipes" (Trabalhos.js); projetos = lista da Garagem
 const contagens = {
   equipes: Trabalhos.length,
   projetos: garagem.lista.length,
 }
 
-// a ficha recebe os dados para o editor poder mostrar a prévia
 export function Ficha({ piloto }) {
   const numeros = []
   for (const { nome, conta, valor } of piloto.numeros) {

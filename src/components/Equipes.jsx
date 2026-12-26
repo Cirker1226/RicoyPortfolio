@@ -1,16 +1,13 @@
 import { useState } from 'react'
 import styles from '../css/Equipes.module.css'
-import { Trabalhos } from '../data/Trabalhos.js'
-import { Ensinos } from '../data/Ensinos.js'
+import { Trabalhos, Ensinos } from '../utils/dados.js'
 
-// o card de uma equipe
 export function Equipe({ item }) {
   let status = <span className={`${styles.status} ${styles.concluida}`}>🏁 Concluída</span>
   if (item.atual) {
     status = <span className={`${styles.status} ${styles.agora}`}>● Atual</span>
   }
 
-  // Lista para cada coisa que eu fiz
   const feitos = []
   for (const feito of item.feitos) {
     feitos.push(<li key={feito}>{feito}</li>)
@@ -38,30 +35,15 @@ export function Equipe({ item }) {
 export default function Equipes() {
   const [filtro, setFiltro] = useState('todas')
 
-  const lista = []
-  if (filtro === 'todas' || filtro === 'trabalho') {
-    for (const trabalho of Trabalhos) {
-      lista.push(trabalho)
-    }
-  }
-  if (filtro === 'todas' || filtro === 'academia') {
-    for (const ensino of Ensinos) {
-      lista.push(ensino)
-    }
-  }
-
-  // Card para cada equipe da lista
   const cards = []
-  for (const item of lista) {
-    cards.push(<Equipe key={item.nome} item={item} />)
+  for (const item of [...Trabalhos, ...Ensinos]) {
+    if (filtro === 'todas' || filtro === item.tipo) {
+      cards.push(<Equipe key={item.nome} item={item} />)
+    }
   }
 
-  // devolve a classe "ativo" só para o filtro marcado (igual ao Header)
   function classeFiltro(id) {
-    if (filtro === id) {
-      return `${styles.filtro} ${styles.ativo}`
-    }
-    return styles.filtro
+    return filtro === id ? `${styles.filtro} ${styles.ativo}` : styles.filtro
   }
 
   return (

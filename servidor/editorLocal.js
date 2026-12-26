@@ -45,13 +45,11 @@ async function atender(req, res) {
   const arquivo = new URL(tipo.arquivo, RAIZ)
   const lista = JSON.parse(await readFile(arquivo, 'utf8'))
 
-  // "local" avisa a tela que aqui não tem login e que salvar não publica
   if (req.method === 'GET') {
     return responder(res, 200, { lista, versao: '', local: true })
   }
   if (req.method === 'PUT' && req.headers['content-type'] === 'application/json') {
     const { texto, fotos } = conferirEnvio(tipo, await lerCorpo(req), lista)
-    // as fotos que sobraram ficam na pasta: aqui ainda não tem o histórico do Git para recuperar
     for (const foto of fotos) {
       const destino = new URL(`public/${foto.nome}`, RAIZ)
       await mkdir(new URL('.', destino), { recursive: true })
@@ -63,7 +61,6 @@ async function atender(req, res) {
   throw new Aviso(405, 'Pedido não aceito.')
 }
 
-// plugin do Vite: só existe no "npm run dev", nunca vai para o site publicado
 export default function editorLocal() {
   return {
     name: 'editor-local',

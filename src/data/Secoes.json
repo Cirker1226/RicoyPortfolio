@@ -1,0 +1,35 @@
+{
+  "piloto": {
+    "secao": "01",
+    "titulo": "Ficha do Piloto"
+  },
+  "hobbies": {
+    "secao": "02",
+    "titulo": "Fora das Pistas"
+  },
+  "trofeus": {
+    "secao": "03",
+    "titulo": "Sala de Troféus",
+    "subtitulo": "Cada tecnologia que já usei de verdade virou um troféu na estante. Os apagados são os próximos que quero conquistar."
+  },
+  "garagem": {
+    "secao": "04",
+    "titulo": "Garagem",
+    "subtitulo": "Cada projeto é um carro no grid. O composto do pneu indica o tipo: Macio = front-end, Médio = back-end, Duro = full-stack."
+  },
+  "temporada": {
+    "secao": "06",
+    "titulo": "Temporada",
+    "subtitulo": "Engenharia de Software na PUC Minas: 8 rodadas até a bandeira quadriculada. Cada semestre é uma etapa do campeonato, com as disciplinas da grade oficial.",
+    "linkGrade": "https://www.pucminas.br/campus/coracao-eucaristico/ensino/graduacao/Paginas/Engenharia-de-Software.aspx",
+    "final": {
+      "nome": "Grande Final: Formatura",
+      "quando": "PUC Minas · fev/2030",
+      "texto": "Conclusão do bacharelado em Engenharia de Software."
+    }
+  },
+  "radio": {
+    "secao": "07",
+    "titulo": "Rádio da Equipe"
+  }
+}

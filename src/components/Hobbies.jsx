@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
 import styles from '../css/Hobbies.module.css'
-import { hobbies } from '../data/Hobbies.js'
+import { hobbies } from '../utils/dados.js'
 
 export function CardHobby({ hobby, numero }) {
   const [atual, setAtual] = useState(0)
   const total = hobby.fotos.length
 
-  // troca a foto sozinho a cada 5 segundos
   useEffect(() => {
     if (total < 2) {
       return
@@ -17,10 +16,8 @@ export function CardHobby({ hobby, numero }) {
     return () => clearTimeout(timer)
   }, [atual, total])
 
-  // no editor, a lista pode diminuir enquanto a última foto está aparecendo
   const foto = Math.min(atual, total - 1)
 
-  // uma barrinha para cada foto
   const pontos = []
   for (let i = 0; i < total; i++) {
     pontos.push(<button key={i} disabled={foto === i} onClick={() => setAtual(i)}></button>)

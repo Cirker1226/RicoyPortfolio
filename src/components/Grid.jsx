@@ -1,22 +1,17 @@
 import { useState } from 'react'
 import styles from '../css/Grid.module.css'
-import { Informacoes } from '../data/Informacoes'
-import { grid } from '../data/Grid'
-import { garagem } from '../data/Garagem'
+import { Informacoes, garagem } from '../utils/dados.js'
+import grid from '../data/Grid.json'
 
-// quantos projetos cabem no terminal sem ele crescer
 const MAXIMO = 6
 
-// linhas de velocidade do fundo
 const RISCOS = 12
-const CHANCE_VERMELHA = 0.7 // 0.7 = em média, 7 de cada 10 são vermelhas
+const CHANCE_VERMELHA = 0.7
 
-// número aleatório entre min e max
 function aleatorio(min, max) {
     return min + Math.random() * (max - min)
 }
 
-// sorteia a altura, o comprimento e a cor da linha
 function sortearVisual() {
     return {
         top: `${aleatorio(3, 97)}%`,
@@ -25,7 +20,6 @@ function sortearVisual() {
     }
 }
 
-// sorteia a duração e o atraso (negativo: cada uma começa em um ponto diferente)
 function sortearTempo() {
     return {
         animationDuration: `${aleatorio(3.2, 5)}s`,
@@ -33,7 +27,6 @@ function sortearTempo() {
     }
 }
 
-// uma linha de velocidade: a cada volta ela é sorteada de novo
 function Risco() {
     const [visual, setVisual] = useState(sortearVisual)
     const [tempo] = useState(sortearTempo)
@@ -50,16 +43,13 @@ function Risco() {
 export default function Grid() {
     const [aba, setAba] = useState('piloto')
 
-    // linhas de velocidade passando no fundo
     const velocidade = []
     for (let i = 0; i < RISCOS; i++) {
         velocidade.push(<Risco key={i} />)
     }
 
-    // o cursor que pisca no fim do código
     const cursor = <i className={styles.cursor} aria-hidden="true"></i>
 
-    // piloto.js: cada item é uma linha do código
     let codigo = [
         <span className={styles.com}>{'// piloto.js · temporada 2026'}</span>,
         <><span className={styles.kw}>const </span><span className={styles.var}>piloto</span>{' = {'}</>,
@@ -76,7 +66,6 @@ export default function Grid() {
         <><span className={styles.fn}>largada</span>(<span className={styles.var}>piloto</span>);{cursor}</>,
     ]
 
-    // garagem.java: os projetos vêm da lista da Garagem
     if (aba === 'garagem') {
         codigo = [
             <span className={styles.com}>{'// garagem.java · '}{garagem.lista.length} projetos</span>,
@@ -92,7 +81,6 @@ export default function Grid() {
         codigo.push('  };', <>{'}'}{cursor}</>)
     }
 
-    // numera as linhas e separa cada uma para poder ser digitada (--i é a ordem)
     const numeros = []
     const linhas = []
     for (let i = 0; i < codigo.length; i++) {
@@ -123,12 +111,8 @@ export default function Grid() {
                         <button type="button" className={`${styles.aba} ${aba === 'garagem' ? styles.abaAtiva : ''}`} aria-pressed={aba === 'garagem'} onClick={() => setAba('garagem')}>garagem.java</button>
                     </div>
 
-
-                    {/* Terminal da direita */}
-
                     <div className={styles.corpo}>
                         <pre className={styles.linhas} aria-hidden="true">{numeros.join('\n')}</pre>
-                        {/* o key recria o código ao trocar de aba, e aí ele é digitado de novo */}
                         <pre key={aba} className={`${styles.codigo} ${aba === 'piloto' ? styles.largada : ''}`}>{linhas}</pre>
                     </div>
 

@@ -1,8 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&display=swap');
-/* fonte do terminal, das etiquetas e dos números das seções */
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
-/* espaço nas laterais de todas as seções (diminui sozinho no celular) */
 #root > * {
   padding-inline: clamp(16px, 6vw, 96px);
 }
@@ -13,13 +11,10 @@
   padding: 0;
 }
 
-/* ao clicar num link do menu, a seção não fica escondida atrás do header */
 html {
   scroll-padding-top: 70px;
 }
 
-/* ao clicar num link do menu, a página desliza até a seção em vez de pular
-   (quem pede menos animação no sistema continua indo direto) */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -35,7 +30,4 @@ a {
   text-decoration: none;
 }
 
-/* RESPONSIVIDADE
-   A responsividade de cada seção fica no .module.css dela.
-   Aqui no global.css as classes dos módulos (.hero, .secao, .topo...)
-   NÃO funcionam, porque o Vite troca o nome delas (ex.: .hero vira ._hero_x7k2). */
+/* ===== RESPONSIVIDADE ===== */

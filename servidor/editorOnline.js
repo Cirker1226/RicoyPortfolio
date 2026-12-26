@@ -2,8 +2,6 @@ import { createHash, randomBytes } from 'node:crypto'
 import { abrir, fechar } from './sessao.js'
 import { Aviso, TAMANHO_MAXIMO, acharTipo, conferirEnvio } from './tipos.js'
 
-// Servidor do editor publicado: faz o login com o GitHub e transforma cada "Publicar" em um commit
-
 const DONO = 137726710 // número da conta Cirker1226 no GitHub (não muda, mesmo se o nome mudar)
 const REPOSITORIO = 'Cirker1226/RicoyPortfolio'
 const RAMO = 'main'
@@ -13,7 +11,7 @@ const MUDOU = 'O portfólio foi alterado em outro lugar. Recarregue a página e 
 const COOKIE_SESSAO = '__Host-editor'
 const COOKIE_LOGIN = '__Host-editor-login'
 const DEZ_MINUTOS = 10 * 60
-const OITO_HORAS = 8 * 60 * 60 // é quanto dura a permissão que o GitHub dá
+const OITO_HORAS = 8 * 60 * 60
 
 function json(codigo, dados) {
   return Response.json(dados, { status: codigo, headers: { 'Cache-Control': 'no-store' } })
@@ -41,7 +39,6 @@ function redirecionar(endereco, cookies) {
   return new Response(null, { status: 302, headers })
 }
 
-// os endereços só são trocados nos testes
 export function criarEditor({
   clientId,
   segredo,
@@ -62,7 +59,6 @@ export function criarEditor({
     })
   }
 
-  // 1ª parte do login: manda para o GitHub, com um código que só este navegador conhece
   function entrar() {
     const estado = randomBytes(32).toString('base64url')
     const verificador = randomBytes(32).toString('base64url')
@@ -79,7 +75,6 @@ export function criarEditor({
     return redirecionar(endereco.href, [textoCookie(COOKIE_LOGIN, cookie, DEZ_MINUTOS)])
   }
 
-  // 2ª parte: o GitHub devolve a pessoa para cá; confere se é a conta certa
   async function voltarDoGithub(request, busca) {
     const limpar = textoCookie(COOKIE_LOGIN, '', 0)
     const login = abrir(lerCookie(request, COOKIE_LOGIN), 'login', segredo)
@@ -125,7 +120,6 @@ export function criarEditor({
     return sessao.token
   }
 
-  // traduz as respostas de erro do GitHub
   function conferir(resposta) {
     if (resposta.ok) {
       return
@@ -142,7 +136,6 @@ export function criarEditor({
     throw new Aviso(502, 'O GitHub não respondeu como esperado. Tente de novo daqui a pouco.')
   }
 
-  // pede algo do repositório e já devolve a resposta conferida
   async function repositorio(caminho, token, method, dados) {
     const resposta = await pedirAoGithub(`/repos/${REPOSITORIO}${caminho}`, token, {
       method,
@@ -152,7 +145,6 @@ export function criarEditor({
     return resposta.json()
   }
 
-  // "versao" identifica o arquivo lido: na hora de publicar, dá para saber se ele já mudou
   async function lerArquivo(tipo, token, ref) {
     const arquivo = await repositorio(`/contents/${tipo.arquivo}?ref=${ref}`, token, 'GET')
     return { lista: JSON.parse(Buffer.from(arquivo.content, 'base64').toString('utf8')), versao: arquivo.sha }
@@ -163,13 +155,11 @@ export function criarEditor({
     return json(200, { ...(await lerArquivo(tipo, token, RAMO)), local: false })
   }
 
-  // guarda um arquivo no GitHub e devolve o código dele (ainda sem aparecer no site)
   async function guardar(token, conteudo) {
     const dados = { content: Buffer.from(conteudo).toString('base64'), encoding: 'base64' }
     return (await repositorio('/git/blobs', token, 'POST', dados)).sha
   }
 
-  // publica a lista e as fotos em um commit só
   async function publicar(request, tipo) {
     const token = exigirSessao(request)
     const corpo = await request.text()
@@ -198,7 +188,6 @@ export function criarEditor({
     for (const foto of fotos) {
       mudancas.push({ path: `public/${foto.nome}`, mode: '100644', type: 'blob', sha: await guardar(token, foto.bytes) })
     }
-    // foto que ninguém usa mais sai do site (continua no histórico do Git)
     for (const nome of sobraram) {
       mudancas.push({ path: `public/${nome}`, mode: '100644', type: 'blob', sha: null })
     }

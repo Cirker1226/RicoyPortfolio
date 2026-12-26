@@ -1,12 +1,11 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState } from 'react'
 import styles from '../css/Trofeus.module.css'
-import { trofeus } from '../data/Trofeus.js'
-import { filtrosComItens, passaNoFiltro } from '../data/filtros.js'
+import { trofeus } from '../utils/dados.js'
+import { filtrosComItens, passaNoFiltro } from '../utils/filtros.js'
+import useColunas from '../utils/useColunas.js'
 
-// quantas linhas de troféus aparecem antes do "Ver mais"
 const LINHAS = 2
 
-// texto que aparece embaixo da placa de cada troféu
 const nomes = {
   ouro: 'P1 · Ouro',
   prata: 'P2 · Prata',
@@ -14,13 +13,18 @@ const nomes = {
   futuro: 'A conquistar',
 }
 
-// 'java-plain' vira https://.../icons/java/java-plain.svg
+const MEDALHAS = [
+  { id: 'ouro', nome: 'Ouro' },
+  { id: 'prata', nome: 'Prata' },
+  { id: 'bronze', nome: 'Bronze' },
+  { id: 'futuro', nome: 'A conquistar' },
+]
+
 function urlIcone(icone) {
   const pasta = icone.split('-')[0]
   return `https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/${pasta}/${icone}.svg`
 }
 
-// desenho da taça: "currentColor" pega a cor da medalha pelo CSS
 export function Taca({ icone }) {
   return (
     <svg viewBox="0 0 64 80" aria-hidden="true">
@@ -28,7 +32,6 @@ export function Taca({ icone }) {
       <path d="M47 10h9c0 10-4 16-11 17" fill="none" stroke="currentColor" strokeWidth="4" />
       <path d="M16 5h32v15c0 11-7 20-16 20S16 31 16 20z" fill="currentColor" />
       <path d="M21 9v12" stroke="#fff" strokeOpacity=".45" strokeWidth="3" strokeLinecap="round" />
-      {/* troféu cadastrado sem ícone fica só com a taça */}
       {icone && <image href={urlIcone(icone)} x="24" y="10" width="17" height="17" className={styles.gravado} />}
       <rect x="28" y="40" width="8" height="11" fill="currentColor" />
       <path d="M21 51h22l3 8H18z" fill="currentColor" />
@@ -39,25 +42,17 @@ export function Taca({ icone }) {
 }
 
 function Trofeu({ trofeu }) {
-  // clicar "ergue" o troféu e mostra os detalhes
   const [erguido, setErguido] = useState(false)
 
-  let classes = `${styles.trofeu} ${styles[trofeu.medalha]}`
-  if (erguido === true) {
-    classes = `${classes} ${styles.erguido}`
-  }
-
-  let detalhe = `Conquistado em ${trofeu.ano}`
-  if (trofeu.medalha === 'futuro') {
-    detalhe = `Meta: ${trofeu.ano}`
-  }
+  const classes = `${styles.trofeu} ${styles[trofeu.medalha]}`
+  const quando = trofeu.medalha === 'futuro' ? 'Meta:' : 'Conquistado em'
 
   return (
-    <button className={classes} onClick={() => setErguido(!erguido)}>
+    <button className={erguido ? `${classes} ${styles.erguido}` : classes} onClick={() => setErguido(!erguido)}>
       <Taca icone={trofeu.icone} />
       <span className={styles.placa}>{trofeu.tech}</span>
       <span className={styles.nivel}>{nomes[trofeu.medalha]}</span>
-      <span className={styles.detalhe}>{detalhe}</span>
+      <span className={styles.detalhe}>{quando} {trofeu.ano}</span>
     </button>
   )
 }
@@ -65,54 +60,15 @@ function Trofeu({ trofeu }) {
 export default function Trofeus() {
   const [filtro, setFiltro] = useState('todos')
   const [verTudo, setVerTudo] = useState(false)
-  const [colunas, setColunas] = useState(5)
-  const estante = useRef(null)
+  const [colunas, estante] = useColunas(5)
 
-  // conta quantos troféus cabem por linha, e conta de novo se a tela mudar de tamanho
-  useEffect(() => {
-    const observador = new ResizeObserver(() => {
-      const larguras = getComputedStyle(estante.current).gridTemplateColumns
-      setColunas(larguras.split(' ').length)
-    })
-    observador.observe(estante.current)
-    return () => observador.disconnect()
-  }, [])
-
-  // o limite acompanha a tela, então as linhas ficam sempre completas
   const limite = colunas * LINHAS
-
-  // Separa só os troféus do filtro escolhido
   const filtrados = trofeus.lista.filter((t) => passaNoFiltro(t, t.medalha, filtro))
+  const visiveis = verTudo ? filtrados : filtrados.slice(0, limite)
 
-  // Se a estante estiver fechada, mostra só os primeiros
-  let visiveis = filtrados
-  if (verTudo === false) {
-    visiveis = filtrados.slice(0, limite)
-  }
-
-  // Texto do botão muda se a estante estiver aberta
-  let textoBotao = 'Ver mais ▼'
-
-  if (verTudo === true) {
-    textoBotao = 'Ver menos ▲'
-  }
-
-  // O botão só aparece se tiver mais troféus do que o limite
-  let botaoVerMais = null
-  if (filtrados.length > limite) {
-    botaoVerMais = (
-      <div className={styles.mais}>
-        <button className={styles.verMais} onClick={() => setVerTudo(!verTudo)}>
-          {textoBotao}
-        </button>
-      </div>
-    )
-  }
-
-  // Monta um card para cada troféu que vai aparecer
   const cards = []
-  for (const trofeis of visiveis) {
-    cards.push(<Trofeu key={trofeis.tech} trofeu={trofeis} />)
+  for (const trofeu of visiveis) {
+    cards.push(<Trofeu key={trofeu.tech} trofeu={trofeu} />)
   }
 
   function escolher(id) {
@@ -120,18 +76,18 @@ export default function Trofeus() {
     setVerTudo(false)
   }
 
-  // devolve a classe "ativo" só para o filtro marcado (igual ao Header)
   function classeFiltro(id) {
-    if (filtro === id) {
-      return `${styles.filtro} ${styles.ativo}`
-    }
-    return styles.filtro
+    return filtro === id ? `${styles.filtro} ${styles.ativo}` : styles.filtro
   }
 
-  // filtros criados no editor
-  const criados = []
+  const filtros = []
+  for (const { id, nome } of MEDALHAS) {
+    filtros.push(
+      <button key={id} className={classeFiltro(id)} onClick={() => escolher(id)}><i className={`${styles.medalha} ${styles[id]}`} />{nome}</button>
+    )
+  }
   for (const { nome, cor } of filtrosComItens(trofeus)) {
-    criados.push(
+    filtros.push(
       <button key={nome} className={classeFiltro(nome)} onClick={() => escolher(nome)}><i className={styles.medalha} style={{ background: cor }} />{nome}</button>
     )
   }
@@ -143,18 +99,20 @@ export default function Trofeus() {
 
       <div className={styles.filtros}>
         <button className={classeFiltro('todos')} onClick={() => escolher('todos')}>Todos</button>
-        <button className={classeFiltro('ouro')} onClick={() => escolher('ouro')}><i className={`${styles.medalha} ${styles.ouro}`} />Ouro</button>
-        <button className={classeFiltro('prata')} onClick={() => escolher('prata')}><i className={`${styles.medalha} ${styles.prata}`} />Prata</button>
-        <button className={classeFiltro('bronze')} onClick={() => escolher('bronze')}><i className={`${styles.medalha} ${styles.bronze}`} />Bronze</button>
-        <button className={classeFiltro('futuro')} onClick={() => escolher('futuro')}><i className={`${styles.medalha} ${styles.futuro}`} />A conquistar</button>
-        {criados}
+        {filtros}
       </div>
 
       <div className={styles.estante} ref={estante}>
         {cards}
       </div>
 
-      {botaoVerMais}
+      {filtrados.length > limite && (
+        <div className={styles.mais}>
+          <button className={styles.verMais} onClick={() => setVerTudo(!verTudo)}>
+            {verTudo ? 'Ver menos ▲' : 'Ver mais ▼'}
+          </button>
+        </div>
+      )}
     </section>
   )
 }

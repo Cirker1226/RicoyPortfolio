@@ -1,6 +1,6 @@
 /* Seção */
 .secao {
-  padding: 80px 0 100px; /* em cima 80px, embaixo 100px */
+  padding: 80px 0 100px;
   font-family: 'Titillium Web', system-ui, sans-serif;
   line-height: 1.6;
   color: #f2f2f5;
@@ -34,7 +34,6 @@
   color: #9a9aab;
 }
 
-/* link "Ver grade na PUC" */
 .linkGrade {
   font-weight: 600;
   white-space: nowrap;
@@ -52,19 +51,17 @@
   list-style: none;
 }
 
-/* linha tracejada vertical = a pista */
 .calendario::before {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 21px; /* meio da bolinha (45px / 2 - 1.5px) */
+  left: 21px;
   width: 3px;
   background: repeating-linear-gradient(180deg, #9a9aab 0 12px, transparent 12px 24px);
   opacity: .5;
 }
 
-/* cada etapa: bolinha à esquerda, card à direita */
 .etapa {
   position: relative;
   display: grid;
@@ -73,9 +70,8 @@
   padding-bottom: 2rem;
 }
 
-/* bolinha com o número da rodada */
 .marco {
-  z-index: 1; /* fica por cima da linha tracejada */
+  z-index: 1;
   width: 45px;
   height: 45px;
   display: grid;
@@ -88,25 +84,20 @@
   border: 3px solid #2c2c3a;
 }
 
-/* semestre concluído: bolinha verde */
 .concluida .marco {
   border-color: #00d26a;
 }
 
-/* semestre atual: bolinha vermelha */
 .atual .marco {
   --anel: rgba(225, 6, 0, .7);
   border-color: #e10600;
 }
 
-/* próximo semestre a começar: bolinha amarela */
 .iniciar .marco {
   --anel: rgba(255, 212, 0, .6);
   border-color: #ffd400;
 }
 
-/* a bolinha pulsa: um anel da cor dela cresce e some
-   (quem pede menos animação no sistema vê a bolinha parada) */
 @media (prefers-reduced-motion: no-preference) {
   .atual .marco,
   .iniciar .marco {
@@ -119,7 +110,6 @@
   70%, to { box-shadow: 0 0 0 14px transparent; }
 }
 
-/* card do semestre */
 .card {
   min-width: 0;
   padding: 1.2rem 1.5rem;
@@ -127,17 +117,14 @@
   border: 1px solid #2c2c3a;
 }
 
-/* semestre atual: card com borda vermelha */
 .atual .card {
   border-color: #e10600;
 }
 
-/* próximo semestre a começar: card com borda amarela */
 .iniciar .card {
   border-color: #ffd400;
 }
 
-/* semestres que ainda não começaram ficam um pouco apagados */
 .proxima .card {
   opacity: .7;
 }
@@ -164,7 +151,6 @@
   font-size: .75rem;
 }
 
-/* etiqueta de status */
 .status {
   padding: .15rem .5rem;
   font-family: 'JetBrains Mono', monospace;
@@ -192,7 +178,6 @@
   color: #9a9aab;
 }
 
-/* disciplinas */
 .etiquetas {
   display: flex;
   flex-wrap: wrap;

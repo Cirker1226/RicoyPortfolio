@@ -1,6 +1,6 @@
 /* Seção */
 .secao {
-  padding: 80px 0 100px; /* em cima 80px, embaixo 100px */
+  padding: 80px 0 100px;
   font-family: 'Titillium Web', system-ui, sans-serif;
   line-height: 1.6;
   color: #f2f2f5;
@@ -40,13 +40,11 @@
   gap: 1.5rem;
 }
 
-/* até 3 por linha; se sobrar espaço na última linha, os cards crescem */
 .favoritos > * {
   flex: 1 1 calc(100% / 3 - 1.5rem);
   min-width: 0;
 }
 
-/* com 4 cards ficam 2 em cada linha, em vez de 3 e 1 */
 .favoritos > :first-child:nth-last-child(4),
 .favoritos > :first-child:nth-last-child(4) ~ * {
   flex-basis: calc(50% - 1.5rem);
@@ -97,7 +95,7 @@
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 2px #2c2c3a;
-  pointer-events: none; /* o mouse ignora o número: ele é só decoração */
+  pointer-events: none;
   user-select: none;
   transition: .5s;
 }
@@ -191,7 +189,6 @@
   transition: width .3s, background .3s;
 }
 
-/* área de clique maior que a barrinha (invisível) */
 .pontos button::before {
   content: '';
   position: absolute;
@@ -206,7 +203,6 @@
 
 /* ===== RESPONSIVIDADE ===== */
 
-/* tablet: um card embaixo do outro */
 @media (max-width: 960px) {
   .favoritos {
     flex-direction: column;
@@ -217,7 +213,6 @@
   }
 }
 
-/* menos espaço em cima e embaixo da seção */
 @media (max-width: 900px) {
   .secao {
     padding-top: 56px;
@@ -225,7 +220,6 @@
   }
 }
 
-/* celular */
 @media (max-width: 480px) {
   .fav {
     min-height: 440px;
