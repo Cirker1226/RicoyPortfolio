@@ -8,6 +8,7 @@ export const TELAS = [
   { endereco: '/admin/hobbies', nome: 'Fora das Pistas' },
   { endereco: TROFEUS, nome: 'Troféus' },
   { endereco: '/admin/projetos', nome: 'Projetos' },
+  { endereco: '/admin/equipes', nome: 'Equipes' },
   { endereco: '/admin/temporada', nome: 'Temporada' },
 ]
 
