@@ -111,7 +111,7 @@ export function criarEditor({
         return redirecionar(`${site}/admin?erro=conta`, [limpar])
       }
       const sessao = fechar({ token }, 'sessao', OITO_HORAS, segredo)
-      return redirecionar(`${site}/admin/trofeus`, [limpar, textoCookie(COOKIE_SESSAO, sessao, OITO_HORAS)])
+      return redirecionar(`${site}/admin/menu`, [limpar, textoCookie(COOKIE_SESSAO, sessao, OITO_HORAS)])
     } catch {
       return redirecionar(`${site}/admin?erro=login`, [limpar])
     }
