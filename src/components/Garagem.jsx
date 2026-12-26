@@ -19,7 +19,7 @@ function Projeto({ projeto, posicao }) {
     if (projeto.imagem !== '') {
         foto = (
             <div className={styles.degrade}>
-                <img className={styles.foto} src={projeto.imagem} alt={`Tela do projeto ${projeto.nome}`} />
+                <img className={styles.foto} loading="lazy" src={projeto.imagem} alt={`Tela do projeto ${projeto.nome}`} />
             </div>
         )
     }

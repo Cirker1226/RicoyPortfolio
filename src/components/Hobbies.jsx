@@ -23,7 +23,7 @@ function CardHobby({ hobby }) {
 
       <div className={styles.galeria}>
         <figure className={styles.foto} key={atual}>
-          <img src={hobby.fotos[atual]} alt="" />
+          <img src={hobby.fotos[atual]} alt="" loading="lazy" />
         </figure>
 
         <div className={styles.pontos}>
