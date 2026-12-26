@@ -17,8 +17,9 @@ const raiz = createRoot(document.getElementById('root'))
 
 // /admin abre o editor, que só é baixado por quem entra nesse endereço
 if (window.location.pathname.startsWith('/admin')) {
-  const { default: Admin } = await import('./admin/Admin.jsx')
-  raiz.render(<Admin />)
+  const { mostrarLogin } = await import('./admin/rotas.js')
+  const { default: Tela } = mostrarLogin() ? await import('./admin/Entrar.jsx') : await import('./admin/Admin.jsx')
+  raiz.render(<Tela />)
 } else {
   raiz.render(
     <>

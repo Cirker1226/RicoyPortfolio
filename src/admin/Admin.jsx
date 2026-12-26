@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import styles from './Admin.module.css'
 import FormTrofeu from './FormTrofeu.jsx'
 import CardTrofeu from './CardTrofeu.jsx'
-import Entrar from './Entrar.jsx'
+import { irParaLogin, lembrarLogin } from './rotas.js'
 import { MEDALHAS, ordenar } from './regrasTrofeus.js'
 
 // fala com o servidor: no computador ele grava o arquivo, no site publicado faz um commit
@@ -23,7 +23,6 @@ export default function Admin() {
   const [lista, setLista] = useState([])
   const [versao, setVersao] = useState('')
   const [local, setLocal] = useState(false)
-  const [semLogin, setSemLogin] = useState(false)
   const [filtro, setFiltro] = useState('todos')
   const [aviso, setAviso] = useState({ tipo: '', texto: '' })
   const [salvando, setSalvando] = useState(false)
@@ -38,9 +37,13 @@ export default function Admin() {
         setLista(dados.lista)
         setVersao(dados.versao)
         setLocal(dados.local)
+        lembrarLogin()
       })
       .catch((erro) => {
-        setSemLogin(erro.semLogin === true)
+        if (erro.semLogin) {
+          irParaLogin()
+          return
+        }
         setAviso({ tipo: 'erro', texto: `Não consegui carregar os troféus. ${erro.message}` })
       })
   }, [])
@@ -112,14 +115,19 @@ export default function Admin() {
   async function sair() {
     try {
       await chamarServidor('sair', { method: 'POST' })
-      window.location.assign('/admin')
+      irParaLogin()
     } catch (erro) {
       setAviso({ tipo: 'erro', texto: `Não consegui sair: ${erro.message}` })
     }
   }
 
-  if (semLogin) {
-    return <Entrar />
+  // só mostra a estante depois que o servidor confirma o login
+  if (salvos === null && aviso.texto === '') {
+    return (
+      <main className={`${styles.pagina} ${styles.entrar}`}>
+        <p role="status">Carregando…</p>
+      </main>
+    )
   }
 
   // um filtro para cada medalha, com a quantidade

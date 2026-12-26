@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import styles from './Admin.module.css'
 
 const ERROS = {
@@ -8,6 +9,10 @@ const ERROS = {
 // tela de login, para quem ainda não entrou
 export default function Entrar() {
   const erro = ERROS[new URLSearchParams(window.location.search).get('erro')]
+
+  useEffect(() => {
+    document.title = 'Entrar · Editor'
+  }, [])
 
   return (
     <main className={`${styles.pagina} ${styles.entrar}`}>
