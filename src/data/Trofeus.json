@@ -1,176 +1,208 @@
-[
-  {
-    "tech": "HTML & CSS",
-    "icone": "html5-plain",
-    "medalha": "ouro",
-    "ano": 2025
-  },
-  {
-    "tech": "Git & GitHub",
-    "icone": "git-plain",
-    "medalha": "ouro",
-    "ano": 2025
-  },
-  {
-    "tech": "Python",
-    "icone": "python-plain",
-    "medalha": "ouro",
-    "ano": 2025
-  },
-  {
-    "tech": "Java",
-    "icone": "java-plain",
-    "medalha": "prata",
-    "ano": 2025
-  },
-  {
-    "tech": "JavaScript",
-    "icone": "javascript-plain",
-    "medalha": "prata",
-    "ano": 2025
-  },
-  {
-    "tech": "Node.js",
-    "icone": "nodejs-plain",
-    "medalha": "prata",
-    "ano": 2026
-  },
-  {
-    "tech": "Figma",
-    "icone": "figma-plain",
-    "medalha": "prata",
-    "ano": 2026
-  },
-  {
-    "tech": "React",
-    "icone": "react-original",
-    "medalha": "prata",
-    "ano": 2026
-  },
-  {
-    "tech": "Spring Boot",
-    "icone": "spring-original",
-    "medalha": "bronze",
-    "ano": 2026
-  },
-  {
-    "tech": "Next.js",
-    "icone": "nextjs-plain",
-    "medalha": "bronze",
-    "ano": 2026
-  },
-  {
-    "tech": "MongoDB",
-    "icone": "mongodb-plain",
-    "medalha": "bronze",
-    "ano": 2026
-  },
-  {
-    "tech": "TypeScript",
-    "icone": "typescript-plain",
-    "medalha": "futuro",
-    "ano": 2027
-  },
-  {
-    "tech": "PostgreSQL",
-    "icone": "postgresql-plain",
-    "medalha": "futuro",
-    "ano": 2027
-  },
-  {
-    "tech": "Linux",
-    "icone": "linux-plain",
-    "medalha": "futuro",
-    "ano": 2027
-  },
-  {
-    "tech": "Docker",
-    "icone": "docker-plain",
-    "medalha": "futuro",
-    "ano": 2027
-  },
-  {
-    "tech": "Flutter",
-    "icone": "flutter-plain",
-    "medalha": "futuro",
-    "ano": 2028
-  },
-  {
-    "tech": "Azure",
-    "icone": "azure-plain",
-    "medalha": "futuro",
-    "ano": 2028
-  },
-  {
-    "tech": "C",
-    "icone": "c-plain",
-    "medalha": "futuro",
-    "ano": 2027
-  },
-  {
-    "tech": "C++",
-    "icone": "cplusplus-plain",
-    "medalha": "futuro",
-    "ano": 2027
-  },
-  {
-    "tech": "C#",
-    "icone": "csharp-plain",
-    "medalha": "futuro",
-    "ano": 2028
-  },
-  {
-    "tech": "PHP",
-    "icone": "php-plain",
-    "medalha": "futuro",
-    "ano": 2028
-  },
-  {
-    "tech": "Go",
-    "icone": "go-plain",
-    "medalha": "futuro",
-    "ano": 2029
-  },
-  {
-    "tech": "Rust",
-    "icone": "rust-original",
-    "medalha": "futuro",
-    "ano": 2029
-  },
-  {
-    "tech": "Tailwind CSS",
-    "icone": "tailwindcss-original",
-    "medalha": "futuro",
-    "ano": 2027
-  },
-  {
-    "tech": "Flask",
-    "icone": "flask-original",
-    "medalha": "futuro",
-    "ano": 2027
-  },
-  {
-    "tech": "Angular",
-    "icone": "angular-plain",
-    "medalha": "futuro",
-    "ano": 2028
-  },
-  {
-    "tech": "Vue.js",
-    "icone": "vuejs-plain",
-    "medalha": "futuro",
-    "ano": 2028
-  },
-  {
-    "tech": ".NET",
-    "icone": "dotnetcore-plain",
-    "medalha": "futuro",
-    "ano": 2028
-  },
-  {
-    "tech": "SQL / MySQL",
-    "icone": "mysql-original",
-    "medalha": "futuro",
-    "ano": 2027
-  }
-]
+{
+  "filtros": [],
+  "lista": [
+    {
+      "tech": "HTML & CSS",
+      "icone": "html5-plain",
+      "medalha": "ouro",
+      "ano": 2025,
+      "filtros": []
+    },
+    {
+      "tech": "Git & GitHub",
+      "icone": "git-plain",
+      "medalha": "ouro",
+      "ano": 2025,
+      "filtros": []
+    },
+    {
+      "tech": "Python",
+      "icone": "python-plain",
+      "medalha": "ouro",
+      "ano": 2025,
+      "filtros": []
+    },
+    {
+      "tech": "Java",
+      "icone": "java-plain",
+      "medalha": "prata",
+      "ano": 2025,
+      "filtros": []
+    },
+    {
+      "tech": "JavaScript",
+      "icone": "javascript-plain",
+      "medalha": "prata",
+      "ano": 2025,
+      "filtros": []
+    },
+    {
+      "tech": "Node.js",
+      "icone": "nodejs-plain",
+      "medalha": "prata",
+      "ano": 2026,
+      "filtros": []
+    },
+    {
+      "tech": "Figma",
+      "icone": "figma-plain",
+      "medalha": "prata",
+      "ano": 2026,
+      "filtros": []
+    },
+    {
+      "tech": "React",
+      "icone": "react-original",
+      "medalha": "prata",
+      "ano": 2026,
+      "filtros": []
+    },
+    {
+      "tech": "Spring Boot",
+      "icone": "spring-original",
+      "medalha": "bronze",
+      "ano": 2026,
+      "filtros": []
+    },
+    {
+      "tech": "Next.js",
+      "icone": "nextjs-plain",
+      "medalha": "bronze",
+      "ano": 2026,
+      "filtros": []
+    },
+    {
+      "tech": "MongoDB",
+      "icone": "mongodb-plain",
+      "medalha": "bronze",
+      "ano": 2026,
+      "filtros": []
+    },
+    {
+      "tech": "TypeScript",
+      "icone": "typescript-plain",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    },
+    {
+      "tech": "PostgreSQL",
+      "icone": "postgresql-plain",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    },
+    {
+      "tech": "Linux",
+      "icone": "linux-plain",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    },
+    {
+      "tech": "Docker",
+      "icone": "docker-plain",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    },
+    {
+      "tech": "Flutter",
+      "icone": "flutter-plain",
+      "medalha": "futuro",
+      "ano": 2028,
+      "filtros": []
+    },
+    {
+      "tech": "Azure",
+      "icone": "azure-plain",
+      "medalha": "futuro",
+      "ano": 2028,
+      "filtros": []
+    },
+    {
+      "tech": "C",
+      "icone": "c-plain",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    },
+    {
+      "tech": "C++",
+      "icone": "cplusplus-plain",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    },
+    {
+      "tech": "C#",
+      "icone": "csharp-plain",
+      "medalha": "futuro",
+      "ano": 2028,
+      "filtros": []
+    },
+    {
+      "tech": "PHP",
+      "icone": "php-plain",
+      "medalha": "futuro",
+      "ano": 2028,
+      "filtros": []
+    },
+    {
+      "tech": "Go",
+      "icone": "go-plain",
+      "medalha": "futuro",
+      "ano": 2029,
+      "filtros": []
+    },
+    {
+      "tech": "Rust",
+      "icone": "rust-original",
+      "medalha": "futuro",
+      "ano": 2029,
+      "filtros": []
+    },
+    {
+      "tech": "Tailwind CSS",
+      "icone": "tailwindcss-original",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    },
+    {
+      "tech": "Flask",
+      "icone": "flask-original",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    },
+    {
+      "tech": "Angular",
+      "icone": "angular-plain",
+      "medalha": "futuro",
+      "ano": 2028,
+      "filtros": []
+    },
+    {
+      "tech": "Vue.js",
+      "icone": "vuejs-plain",
+      "medalha": "futuro",
+      "ano": 2028,
+      "filtros": []
+    },
+    {
+      "tech": ".NET",
+      "icone": "dotnetcore-plain",
+      "medalha": "futuro",
+      "ano": 2028,
+      "filtros": []
+    },
+    {
+      "tech": "SQL / MySQL",
+      "icone": "mysql-original",
+      "medalha": "futuro",
+      "ano": 2027,
+      "filtros": []
+    }
+  ]
+}

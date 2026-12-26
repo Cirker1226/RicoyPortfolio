@@ -1,6 +1,11 @@
-// Endereços do editor: /admin é o login e /admin/trofeus é a estante
+// Endereços do editor: /admin é o login; depois dele, um endereço para cada tela
 export const LOGIN = '/admin'
-export const TROFEUS = '/admin/trofeus'
+const TROFEUS = '/admin/trofeus' // a primeira tela depois do login
+
+// as abas do menu, na ordem do site
+export const TELAS = [
+  { endereco: TROFEUS, nome: 'Troféus' },
+]
 
 // Lembrete de que este navegador já entrou, só para escolher a tela sem esperar o servidor.
 // Não dá acesso a nada: quem confere o login de verdade é sempre o servidor.
@@ -15,8 +20,8 @@ export function irParaLogin() {
   window.location.replace(LOGIN)
 }
 
-// diz se é para mostrar o login; se não for, acerta o endereço para o da estante
-export function mostrarLogin() {
+// devolve o endereço da tela que é para abrir
+export function escolherTela() {
   const { pathname, search } = window.location
   const noLogin = pathname === LOGIN || pathname === `${LOGIN}/`
   const temErro = new URLSearchParams(search).has('erro')
@@ -24,10 +29,12 @@ export function mostrarLogin() {
   const jaEntrou = import.meta.env.DEV || localStorage.getItem(LEMBRETE) !== null
 
   if (noLogin && (temErro || !jaEntrou)) {
-    return true
+    return LOGIN
   }
-  if (pathname !== TROFEUS) {
-    window.history.replaceState(null, '', TROFEUS)
+  if (TELAS.some((tela) => tela.endereco === pathname)) {
+    return pathname
   }
-  return false
+  // qualquer outro endereço vira o dos troféus
+  window.history.replaceState(null, '', TROFEUS)
+  return TROFEUS
 }

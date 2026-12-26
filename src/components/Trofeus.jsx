@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import styles from '../css/Trofeus.module.css'
 import { trofeus } from '../data/Trofeus.js'
+import { filtrosComItens, passaNoFiltro } from '../data/filtros.js'
 
 // quantas linhas de troféus aparecem antes do "Ver mais"
 const LINHAS = 2
@@ -81,10 +82,7 @@ export default function Trofeus() {
   const limite = colunas * LINHAS
 
   // Separa só os troféus do filtro escolhido
-  let filtrados = trofeus.lista
-  if (filtro !== 'todos') {
-    filtrados = trofeus.lista.filter((t) => t.medalha === filtro)
-  }
+  const filtrados = trofeus.lista.filter((t) => passaNoFiltro(t, t.medalha, filtro))
 
   // Se a estante estiver fechada, mostra só os primeiros
   let visiveis = filtrados
@@ -130,6 +128,14 @@ export default function Trofeus() {
     return styles.filtro
   }
 
+  // filtros criados no editor
+  const criados = []
+  for (const { nome, cor } of filtrosComItens(trofeus)) {
+    criados.push(
+      <button key={nome} className={classeFiltro(nome)} onClick={() => escolher(nome)}><i className={styles.medalha} style={{ background: cor }} />{nome}</button>
+    )
+  }
+
   return (
     <section className={styles.secao} id="trofeus">
       <h2 className={styles.titulo}><span>{trofeus.secao}</span> {trofeus.titulo}</h2>
@@ -141,6 +147,7 @@ export default function Trofeus() {
         <button className={classeFiltro('prata')} onClick={() => escolher('prata')}><i className={`${styles.medalha} ${styles.prata}`} />Prata</button>
         <button className={classeFiltro('bronze')} onClick={() => escolher('bronze')}><i className={`${styles.medalha} ${styles.bronze}`} />Bronze</button>
         <button className={classeFiltro('futuro')} onClick={() => escolher('futuro')}><i className={`${styles.medalha} ${styles.futuro}`} />A conquistar</button>
+        {criados}
       </div>
 
       <div className={styles.estante} ref={estante}>

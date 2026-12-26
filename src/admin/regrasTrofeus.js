@@ -1,4 +1,6 @@
 // Regras dos troféus: usadas pela tela do editor e pelo servidor que salva
+import { erroDosFiltros, limparFiltros } from './regrasFiltros.js'
+import { gerarJson, limpar } from './regrasGerais.js'
 
 // na ordem em que aparecem no site
 export const MEDALHAS = [
@@ -32,8 +34,9 @@ export function erroDoTrofeu(trofeu) {
   return ''
 }
 
-// confere a lista inteira antes de salvar
-export function erroDaLista(lista) {
+// confere tudo antes de salvar: os troféus e os filtros criados
+export function erroDaLista(dados) {
+  const lista = dados?.lista
   if (!Array.isArray(lista) || lista.length === 0) {
     return 'A lista de troféus está vazia.'
   }
@@ -49,7 +52,7 @@ export function erroDaLista(lista) {
     }
     nomes.push(nome)
   }
-  return ''
+  return erroDosFiltros(dados, MEDALHAS)
 }
 
 // deixa ouro, prata, bronze e a conquistar juntos, sem mudar a ordem dentro de cada um
@@ -65,8 +68,14 @@ export function ordenar(lista) {
   return ordenada
 }
 
-// transforma a lista no texto do arquivo Trofeus.json
-export function textoDoArquivo(lista) {
-  const limpa = lista.map((t) => ({ tech: t.tech.trim(), icone: t.icone, medalha: t.medalha, ano: t.ano }))
-  return JSON.stringify(ordenar(limpa), null, 2) + '\n'
+// transforma os dados no texto do arquivo Trofeus.json
+export function textoDoArquivo({ filtros, lista }) {
+  const limpa = lista.map((t) => ({
+    tech: t.tech.trim(),
+    icone: t.icone,
+    medalha: t.medalha,
+    ano: t.ano,
+    filtros: t.filtros.map(limpar),
+  }))
+  return gerarJson({ filtros: limparFiltros(filtros), lista: ordenar(limpa) })
 }

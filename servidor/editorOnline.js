@@ -1,27 +1,19 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { abrir, fechar } from './sessao.js'
-import { erroDaLista, textoDoArquivo } from '../src/admin/regrasTrofeus.js'
+import { Aviso, TAMANHO_MAXIMO, acharTipo, conferirEnvio } from './tipos.js'
 
 // Servidor do editor publicado: faz o login com o GitHub e transforma cada "Publicar" em um commit
 
 const DONO = 137726710 // número da conta Cirker1226 no GitHub (não muda, mesmo se o nome mudar)
 const REPOSITORIO = 'Cirker1226/RicoyPortfolio'
 const RAMO = 'main'
-const ARQUIVO = 'src/data/Trofeus.json'
+
+const MUDOU = 'O portfólio foi alterado em outro lugar. Recarregue a página e refaça a mudança.'
 
 const COOKIE_SESSAO = '__Host-editor'
 const COOKIE_LOGIN = '__Host-editor-login'
 const DEZ_MINUTOS = 10 * 60
 const OITO_HORAS = 8 * 60 * 60 // é quanto dura a permissão que o GitHub dá
-const TAMANHO_MAXIMO = 200_000
-
-// erro com uma mensagem que pode aparecer na tela
-class Aviso extends Error {
-  constructor(codigo, mensagem) {
-    super(mensagem)
-    this.codigo = codigo
-  }
-}
 
 function json(codigo, dados) {
   return Response.json(dados, { status: codigo, headers: { 'Cache-Control': 'no-store' } })
@@ -142,7 +134,7 @@ export function criarEditor({
       throw new Aviso(401, 'Seu login venceu. Entre de novo.')
     }
     if (resposta.status === 409) {
-      throw new Aviso(409, 'Os troféus foram alterados em outro lugar. Recarregue a página e refaça a mudança.')
+      throw new Aviso(409, MUDOU)
     }
     if (resposta.status === 403 || resposta.status === 404) {
       throw new Aviso(403, 'O GitHub não autorizou. Confira se o app está instalado no repositório do portfólio.')
@@ -150,50 +142,83 @@ export function criarEditor({
     throw new Aviso(502, 'O GitHub não respondeu como esperado. Tente de novo daqui a pouco.')
   }
 
-  async function carregar(request) {
-    const token = exigirSessao(request)
-    const resposta = await pedirAoGithub(`/repos/${REPOSITORIO}/contents/${ARQUIVO}?ref=${RAMO}`, token)
-    conferir(resposta)
-    const arquivo = await resposta.json()
-    // "versao" identifica o arquivo lido: na hora de publicar, o GitHub recusa se ele já mudou
-    return json(200, {
-      lista: JSON.parse(Buffer.from(arquivo.content, 'base64').toString('utf8')),
-      versao: arquivo.sha,
-      local: false,
+  // pede algo do repositório e já devolve a resposta conferida
+  async function repositorio(caminho, token, method, dados) {
+    const resposta = await pedirAoGithub(`/repos/${REPOSITORIO}${caminho}`, token, {
+      method,
+      body: dados && JSON.stringify(dados),
     })
+    conferir(resposta)
+    return resposta.json()
   }
 
-  async function publicar(request) {
+  // "versao" identifica o arquivo lido: na hora de publicar, dá para saber se ele já mudou
+  async function lerArquivo(tipo, token, ref) {
+    const arquivo = await repositorio(`/contents/${tipo.arquivo}?ref=${ref}`, token, 'GET')
+    return { lista: JSON.parse(Buffer.from(arquivo.content, 'base64').toString('utf8')), versao: arquivo.sha }
+  }
+
+  async function carregar(request, tipo) {
     const token = exigirSessao(request)
-    const texto = await request.text()
-    if (texto.length > TAMANHO_MAXIMO) {
-      throw new Aviso(413, 'Lista grande demais.')
+    return json(200, { ...(await lerArquivo(tipo, token, RAMO)), local: false })
+  }
+
+  // guarda um arquivo no GitHub e devolve o código dele (ainda sem aparecer no site)
+  async function guardar(token, conteudo) {
+    const dados = { content: Buffer.from(conteudo).toString('base64'), encoding: 'base64' }
+    return (await repositorio('/git/blobs', token, 'POST', dados)).sha
+  }
+
+  // publica a lista e as fotos em um commit só
+  async function publicar(request, tipo) {
+    const token = exigirSessao(request)
+    const corpo = await request.text()
+    if (corpo.length > TAMANHO_MAXIMO) {
+      throw new Aviso(413, 'Fotos demais de uma vez. Publique em partes.')
     }
     let dados
     try {
-      dados = JSON.parse(texto)
+      dados = JSON.parse(corpo)
     } catch {
       throw new Aviso(400, 'Não consegui ler os dados enviados.')
     }
-    const erro = erroDaLista(dados?.lista)
-    if (erro !== '') {
-      throw new Aviso(400, erro)
+
+    const ultimo = (await repositorio(`/git/ref/heads/${RAMO}`, token, 'GET')).object.sha
+    const [atual, commitAtual] = await Promise.all([
+      lerArquivo(tipo, token, ultimo),
+      repositorio(`/git/commits/${ultimo}`, token, 'GET'),
+    ])
+    if (dados?.versao !== atual.versao) {
+      throw new Aviso(409, MUDOU)
     }
-    if (typeof dados.versao !== 'string' || !/^[0-9a-f]{40,64}$/.test(dados.versao)) {
-      throw new Aviso(400, 'Recarregue a página e tente de novo.')
+    const { texto, fotos, sobraram } = conferirEnvio(tipo, dados, atual.lista)
+
+    const versao = await guardar(token, texto)
+    const mudancas = [{ path: tipo.arquivo, mode: '100644', type: 'blob', sha: versao }]
+    for (const foto of fotos) {
+      mudancas.push({ path: `public/${foto.nome}`, mode: '100644', type: 'blob', sha: await guardar(token, foto.bytes) })
     }
-    const conteudo = textoDoArquivo(dados.lista)
-    const resposta = await pedirAoGithub(`/repos/${REPOSITORIO}/contents/${ARQUIVO}`, token, {
-      method: 'PUT',
-      body: JSON.stringify({
-        message: 'chore: atualiza os troféus',
-        content: Buffer.from(conteudo).toString('base64'),
-        sha: dados.versao,
-        branch: RAMO,
-      }),
+    // foto que ninguém usa mais sai do site (continua no histórico do Git)
+    for (const nome of sobraram) {
+      mudancas.push({ path: `public/${nome}`, mode: '100644', type: 'blob', sha: null })
+    }
+
+    const pasta = await repositorio('/git/trees', token, 'POST', { base_tree: commitAtual.tree.sha, tree: mudancas })
+    const commit = await repositorio('/git/commits', token, 'POST', {
+      message: tipo.mensagem,
+      tree: pasta.sha,
+      parents: [ultimo],
     })
+    // sem "force": se alguém publicou nesse meio tempo, o GitHub recusa (422) em vez de apagar
+    const resposta = await pedirAoGithub(`/repos/${REPOSITORIO}/git/refs/heads/${RAMO}`, token, {
+      method: 'PATCH',
+      body: JSON.stringify({ sha: commit.sha, force: false }),
+    })
+    if (resposta.status === 422) {
+      throw new Aviso(409, MUDOU)
+    }
     conferir(resposta)
-    return json(200, { lista: JSON.parse(conteudo), versao: (await resposta.json()).content.sha, local: false })
+    return json(200, { lista: JSON.parse(texto), versao, local: false })
   }
 
   // pedidos que mudam algo só valem se vierem da própria página do editor
@@ -210,19 +235,20 @@ export function criarEditor({
       }
       const busca = new URL(request.url).searchParams
       const acao = busca.get('acao')
+      const tipo = acharTipo(acao)
 
       if (request.method === 'GET' && acao === 'entrar') {
         return entrar()
       }
-      if (request.method === 'GET' && acao === 'trofeus') {
-        return await carregar(request)
+      if (request.method === 'GET' && tipo) {
+        return await carregar(request, tipo)
       }
       if (request.method === 'GET' && acao === null) {
         return await voltarDoGithub(request, busca)
       }
-      if (request.method === 'PUT' && acao === 'trofeus') {
+      if (request.method === 'PUT' && tipo) {
         exigirMesmoSite(request)
-        return await publicar(request)
+        return await publicar(request, tipo)
       }
       if (request.method === 'POST' && acao === 'sair') {
         exigirMesmoSite(request)
