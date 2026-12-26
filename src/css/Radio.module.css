@@ -108,6 +108,12 @@
   border-left-color: #e10600;
 }
 
+/* contorno do canal selecionado: vermelho em vez do branco do navegador */
+.canal:focus-visible {
+  outline: 2px solid #e10600;
+  outline-offset: -2px;
+}
+
 /* "CH 01" */
 .numero {
   font-family: 'JetBrains Mono', monospace;
