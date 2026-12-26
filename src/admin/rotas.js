@@ -10,6 +10,7 @@ export const TELAS = [
   { endereco: '/admin/projetos', nome: 'Projetos' },
   { endereco: '/admin/equipes', nome: 'Equipes' },
   { endereco: '/admin/temporada', nome: 'Temporada' },
+  { endereco: '/admin/radio', nome: 'Rádio' },
 ]
 
 // Lembrete de que este navegador já entrou, só para escolher a tela sem esperar o servidor.

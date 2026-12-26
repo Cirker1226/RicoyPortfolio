@@ -26,6 +26,7 @@ if (window.location.pathname.startsWith('/admin')) {
     '/admin/projetos': () => import('./admin/TelaProjetos.jsx'),
     '/admin/equipes': () => import('./admin/TelaEquipes.jsx'),
     '/admin/temporada': () => import('./admin/TelaTemporada.jsx'),
+    '/admin/radio': () => import('./admin/TelaRadio.jsx'),
   }
   const { default: Tela } = await telas[escolherTela()]()
   raiz.render(<Tela />)
