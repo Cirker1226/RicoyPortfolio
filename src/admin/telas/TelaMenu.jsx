@@ -4,30 +4,52 @@ import { piloto, Informacoes } from '../../utils/dados.js'
 import { TELAS } from '../utils/rotas.js'
 import useEditor from '../hooks/useEditor.js'
 
+// diz se o quadro b está na direção da seta, olhando do quadro a
+const SETAS = {
+  ArrowRight: (a, b) => b.left >= a.right,
+  ArrowLeft: (a, b) => b.right <= a.left,
+  ArrowDown: (a, b) => b.top >= a.bottom,
+  ArrowUp: (a, b) => b.bottom <= a.top,
+}
+
+function distancia(a, b) {
+  const lados = (a.left + a.right - b.left - b.right) / 2
+  const altura = (a.top + a.bottom - b.top - b.bottom) / 2
+  return Math.hypot(lados, altura)
+}
+
 export default function TelaMenu() {
   const { salvos, local, aviso, sair } = useEditor('temporada')
   const [atual, setAtual] = useState(0)
-  const lista = useRef(null)
+  const mosaico = useRef(null)
   const pronto = salvos !== null || aviso.texto !== ''
 
   useEffect(() => {
     document.title = 'Menu · Editor'
     if (pronto) {
-      focar(0)
+      mosaico.current.querySelector('a').focus({ preventScroll: true })
     }
   }, [pronto])
 
-  function focar(numero) {
-    lista.current.querySelectorAll('a')[numero].focus({ preventScroll: true })
-  }
-
+  // vai para o quadro mais perto na direção da seta
   function andar(evento) {
-    const passos = { ArrowDown: 1, ArrowUp: -1 }
-    const passo = passos[evento.key]
-    if (passo) {
-      evento.preventDefault()
-      focar((atual + passo + TELAS.length) % TELAS.length)
+    const naDirecao = SETAS[evento.key]
+    if (!naDirecao) {
+      return
     }
+    evento.preventDefault()
+    const quadros = mosaico.current.querySelectorAll('a')
+    const aqui = quadros[atual].getBoundingClientRect()
+    let perto = null
+    let menor = Infinity
+    for (const quadro of quadros) {
+      const outro = quadro.getBoundingClientRect()
+      if (naDirecao(aqui, outro) && distancia(aqui, outro) < menor) {
+        menor = distancia(aqui, outro)
+        perto = quadro
+      }
+    }
+    perto?.focus()
   }
 
   if (!pronto) {
@@ -38,52 +60,37 @@ export default function TelaMenu() {
     )
   }
 
-  const opcoes = []
+  const quadros = []
   for (let i = 0; i < TELAS.length; i++) {
-    opcoes.push(
-      <li key={TELAS[i].endereco}>
-        <a
-          href={TELAS[i].endereco}
-          className={`${styles.opcao} ${atual === i ? styles.escolhida : ''}`}
-          onMouseEnter={() => focar(i)}
-          onFocus={() => setAtual(i)}
-        >
-          {TELAS[i].nome}
-        </a>
-      </li>
+    const tela = TELAS[i]
+    quadros.push(
+      <a
+        key={tela.endereco}
+        href={tela.endereco}
+        className={`${styles.quadro} ${atual === i ? styles.escolhido : ''}`}
+        style={{ gridArea: tela.quadro, background: tela.fundo }}
+        onMouseEnter={(e) => e.currentTarget.focus({ preventScroll: true })}
+        onFocus={() => setAtual(i)}
+      >
+        <img className={tela.fundo && styles.logo} style={{ objectPosition: tela.posicao }} src={tela.foto ?? piloto.foto} alt="" />
+        <strong>{tela.nome}</strong>
+        <p>{tela.texto}</p>
+      </a>
     )
   }
 
-  const tela = TELAS[atual]
-
   return (
     <main className={styles.menu}>
-      <div className={styles.lado}>
-        <header>
-          <span className={styles.etiqueta}>Editor</span>
-          <h1>{Informacoes.nome} <strong>{Informacoes.apelido}</strong></h1>
-        </header>
+      <header className={styles.topo}>
+        <span className={styles.etiqueta}>Editor</span>
+        <h1>{Informacoes.nome} <strong>{Informacoes.apelido}</strong></h1>
+        <a href="/">Ver site ↗</a>
+        {!local && <button onClick={sair}>Sair</button>}
+      </header>
 
-        <nav aria-label="Telas do editor">
-          <ul ref={lista} className={styles.opcoes} onKeyDown={andar}>{opcoes}</ul>
-        </nav>
+      {aviso.texto !== '' && <p className={styles.erro} role="alert">{aviso.texto}</p>}
 
-        <footer className={styles.rodape}>
-          <a href="/">Ver site ↗</a>
-          {!local && <button onClick={sair}>Sair</button>}
-          {aviso.texto !== '' && <p className={styles.erro} role="alert">{aviso.texto}</p>}
-        </footer>
-      </div>
-
-      <div className={styles.quadro} aria-hidden="true">
-        <div className={styles.foto} style={{ background: tela.fundo }} key={atual}>
-          <img className={tela.fundo && styles.logo} style={{ scale: tela.zoom, objectPosition: tela.posicao }} src={tela.foto ?? piloto.foto} alt="" />
-          <div className={styles.legenda}>
-            <strong>{tela.nome}</strong>
-            <p>{tela.texto}</p>
-          </div>
-        </div>
-      </div>
+      <nav className={styles.mosaico} aria-label="Telas do editor" ref={mosaico} onKeyDown={andar}>{quadros}</nav>
     </main>
   )
 }
