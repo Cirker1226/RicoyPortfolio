@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import styles from '../css/Radio.module.css'
 import Monitor from './Monitor.jsx'
-import { radio } from '../data/Radio.js'
+import { radio as dados } from '../data/Radio.js'
 
-export default function Radio() {
+// no site usa os dados do arquivo; o editor passa os dele para mostrar a prévia
+export default function Radio({ radio = dados }) {
   // canal que aparece no monitor: muda ao passar o mouse, tocar ou usar o teclado
   const [sintonizado, setSintonizado] = useState(0)
 
@@ -22,7 +23,7 @@ export default function Radio() {
   // copia o texto do canal e só avisa se deu certo
   async function copiar(canal) {
     try {
-      await navigator.clipboard.writeText(canal.copiar)
+      await navigator.clipboard.writeText(canal.texto)
       setCopiado(canal.nome)
     } catch {
       setCopiado('')
