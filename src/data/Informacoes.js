@@ -1,3 +1,6 @@
+import { periodo } from './Temporada.js'
+import { piloto } from './Piloto.js'
+
 // calcula a idade: só faz aniversário depois que o dia e o mês chegam
 export function calcularIdade(dia, mes, ano, hoje = new Date()) {
   const idade = hoje.getFullYear() - ano
@@ -16,12 +19,13 @@ export const Informacoes = {
   numero: calcularIdade(22, 8, 2007),
   cargo: 'Front-End Developer',
 
-  cidade: 'Belo Horizonte',
-  estado: 'MG',
+  // vêm da Ficha do Piloto, para mudar em um lugar só
+  cidade: piloto.cidade,
+  estado: piloto.estado,
 
-  instituicao: 'PUC Minas',
-  bacharelal : 'Eng. de Software',
-  periodo: 2,
+  instituicao: piloto.equipe,
+  bacharelal: piloto.categoria,
+  periodo,
 
   tecnico: 'Proz Educação',
   curso: 'Técnico em Analise e Desenvolvimento de Sistemas',
